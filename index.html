@@ -1,0 +1,2731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Week 6">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#7dd3fc">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Hadeer · Vacation Week 6</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{min-height:100%;overflow-x:hidden;overflow-y:auto;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fff7ed;color:#111827;max-width:430px;margin:0 auto;min-height:100dvh;overflow-x:hidden;overflow-y:auto;padding-bottom:96px}
+.app{min-height:100dvh;overflow:visible;background:linear-gradient(180deg,#bdefff 0%,#fff7ed 28%,#fff 100%)}
+.beach-head{position:relative;min-height:178px;padding:24px 20px 18px;background:linear-gradient(180deg,#7dd3fc 0%,#bae6fd 44%,#fed7aa 100%);overflow:hidden}
+.beach-head:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 72% 48%,#fde68a 0 38px,transparent 39px),linear-gradient(180deg,transparent 55%,rgba(14,165,233,.25) 56%,rgba(14,165,233,.25) 62%,transparent 63%);opacity:.9}
+.beach-head:after{content:"🌴";position:absolute;right:-8px;top:-10px;font-size:74px;transform:rotate(8deg);opacity:.8}
+.topbar{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between}
+.circle-btn{width:54px;height:54px;border-radius:22px;border:none;background:rgba(255,255,255,.82);box-shadow:0 10px 22px rgba(0,0,0,.10);font-size:25px;color:#312e81}
+.hello{position:relative;z-index:1;margin-top:8px;color:#1e1b4b}
+.hello h1{font-size:28px;font-weight:800;letter-spacing:.2px}
+.hello p{font-size:17px;font-weight:650;margin-top:2px}
+.date-card{margin:-12px 20px 18px;position:relative;z-index:3;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border-radius:24px;box-shadow:0 16px 35px rgba(0,0,0,.12);padding:16px}
+.date-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+.date-cell{display:flex;gap:10px;align-items:center}
+.date-icon{font-size:28px}
+.date-cell b{display:block;font-size:18px;color:#111827}
+.date-cell span{display:block;font-size:14px;color:#ec4899;font-weight:800;margin-top:2px}
+.date-cell.hijri{border-left:1px solid #e5e7eb;padding-left:15px}
+.date-cell.hijri span{color:#8b5cf6}
+.clock{text-align:center;margin-top:12px;padding-top:10px;border-top:1px solid #eee;color:#555;font-size:15px;font-weight:650}
+.rest-banner{margin:0 20px 18px;border-radius:24px;background:linear-gradient(135deg,#f5f3ff,#fdf2f8);border:1px solid #e9d5ff;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 26px rgba(168,85,247,.08)}
+.rest-banner .heart{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#ede9fe;font-size:26px}
+.rest-banner p{font-size:20px;line-height:1.35;color:#312e81;font-style:italic;font-weight:650}
+.main-card{margin:0 16px 18px;background:rgba(255,255,255,.90);border-radius:28px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.10)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:0 16px 14px;scrollbar-width:none;position:sticky;top:0;z-index:20;background:rgba(255,247,237,.82);backdrop-filter:blur(12px)}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{border:none;min-width:68px;border-radius:18px;padding:10px 8px;background:rgba(255,255,255,.78);color:#6d28d9;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,.06)}
+.tab-btn small{display:block;font-size:10px;color:#ec4899;margin-top:2px}
+.tab-btn.active{background:linear-gradient(135deg,#fb7185,#a78bfa);color:white}
+.tab-btn.active small{color:white}
+.day-panel{display:none}
+.day-panel.active{display:block}
+.today-title{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:14px}
+.today-title h2{font-size:34px;color:#ec4899;font-weight:800;font-family:cursive}
+.today-title p{font-size:12px;color:#6b7280;font-weight:700;margin-top:3px}
+.mode-pill{border:1.5px solid #fbcfe8;background:#fff;border-radius:999px;padding:10px 13px;color:#ec4899;font-weight:900}
+.hero-task{display:grid;grid-template-columns:74px 1fr auto;gap:14px;align-items:center;border:1px solid #f3d5e5;border-radius:22px;padding:15px;margin-bottom:14px;background:#fff}
+.hero-icon{width:64px;height:64px;border-radius:50%;background:#fce7f3;display:grid;place-items:center;font-size:34px}
+.hero-task span{font-size:16px;color:#ec4899;font-weight:900}
+.hero-task h3{font-size:19px;color:#111827;margin-top:4px}
+.hero-task p{font-size:13px;color:#4b5563;margin-top:4px;line-height:1.35}
+.hero-count{font-size:13px;color:#ec4899;border:1px solid #f9a8d4;border-radius:999px;padding:8px 10px;font-weight:900}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.quick-grid button{border:1px solid #ddd6fe;border-radius:18px;background:linear-gradient(135deg,#eff6ff,#fdf2f8);padding:10px 5px;font-size:22px;color:#312e81;font-weight:900}
+.quick-grid span{display:block;font-size:11px;margin-top:4px}
+.now-next{display:grid;grid-template-columns:1fr 1fr;border:1px solid #a5f3fc;background:#ecfeff;border-radius:22px;overflow:hidden;margin-bottom:15px}
+.now-next div{padding:14px}
+.now-next div:first-child{border-right:1px solid #a5f3fc}
+.now-next b{display:block;color:#0891b2;font-size:16px;margin-bottom:5px}
+.now-next span{font-size:14px;color:#374151}
+.timeline{position:relative}
+.task-row{display:grid;grid-template-columns:52px 76px 18px 1fr 20px;gap:10px;align-items:center;min-height:76px;border-radius:18px;border:1.5px solid #e5e7eb;margin-bottom:8px;padding:9px;background:#fff;cursor:pointer}
+.task-row input{display:none}
+.task-row.work{background:linear-gradient(135deg,#eff6ff,#eef2ff);border-color:#bfdbfe}
+.task-row.joy{background:linear-gradient(135deg,#fff1f2,#fdf2f8);border-color:#fbcfe8}
+.task-row.soft{background:linear-gradient(135deg,#ecfeff,#f0fdfa);border-color:#99f6e4}
+.task-row:has(input:checked){opacity:.6;filter:saturate(.8)}
+.task-row:has(input:checked) .task-title{text-decoration:line-through}
+.task-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.65);font-size:22px}
+.task-time{font-size:13px;font-weight:950;color:#ec4899;text-align:right}
+.task-dot{width:13px;height:13px;border-radius:50%;background:#ec4899;box-shadow:0 0 0 4px rgba(236,72,153,.15)}
+.task-title{font-size:16px;font-weight:950;color:#1e1b4b;line-height:1.25}
+.task-note{font-size:12px;color:#4b5563;line-height:1.3;margin-top:3px}
+.task-arrow{font-size:28px;color:#a855f7}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 16px 18px}
+.feature-card{border:none;border-radius:24px;background:rgba(255,255,255,.88);box-shadow:0 10px 24px rgba(0,0,0,.08);overflow:hidden;text-align:left;color:#1e1b4b}
+.feature-img{height:76px;display:grid;place-items:center;font-size:42px;background:linear-gradient(135deg,#bae6fd,#fdf2f8)}
+.feature-body{padding:12px}
+.feature-body h3{font-size:18px;color:#312e81}
+.feature-body p{font-size:13px;color:#4b5563;line-height:1.35;margin-top:4px}
+.card-section{margin:0 16px 18px;background:rgba(255,255,255,.90);border-radius:28px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.card-section h2{color:#ec4899;margin-bottom:8px}
+.rj-result{min-height:58px;border:1px solid #fbcfe8;border-radius:18px;padding:14px;margin:12px 0;background:#fff7fb;color:#312e81;font-weight:800;line-height:1.45}
+.primary-btn{border:none;border-radius:999px;padding:12px 18px;background:linear-gradient(135deg,#fb7185,#f59e0b,#38bdf8,#a78bfa);color:#fff;font-weight:950}
+textarea,input[type=text]{width:100%;border:1px solid #ddd6fe;border-radius:16px;padding:12px;margin-top:8px;font-family:inherit;font-size:14px;background:#fff}
+textarea{min-height:82px}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border-top-left-radius:24px;border-top-right-radius:24px;box-shadow:0 -10px 30px rgba(0,0,0,.12);display:grid;grid-template-columns:repeat(5,1fr);padding:10px 6px 14px;z-index:30}
+.bottom-nav button{border:none;background:transparent;color:#6b5fb5;font-size:22px;font-weight:900}
+.bottom-nav span{display:block;font-size:11px;margin-top:2px}
+.opening-overlay{position:fixed;inset:0;background:rgba(30,27,75,.35);backdrop-filter:blur(8px);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px}
+.opening-overlay.hide{display:none}
+.opening-card{background:rgba(255,255,255,.94);border-radius:32px;padding:24px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.2)}
+.opening-card h2{font-size:24px;color:#312e81;margin-bottom:8px}
+.opening-card p{font-size:15px;line-height:1.6;color:#4b5563;margin-bottom:16px}
+@media(max-width:380px){.task-row{grid-template-columns:44px 62px 12px 1fr 12px}.task-title{font-size:14px}.today-title h2{font-size:28px}}
+
+/* ULTIMATE WEEK 6 EXPERIENCE */
+:root{
+--glass:rgba(255,255,255,.82);
+--purple:#7c3aed;
+--pink:#ec4899;
+--blue:#38bdf8;
+--soft:#fff7ed;
+}
+body.morning-mode{
+background:linear-gradient(180deg,#bae6fd 0%,#fff7ed 45%,#ffffff 100%)!important;
+}
+body.sunset-mode{
+background:linear-gradient(180deg,#fdba74 0%,#fecdd3 45%,#ffffff 100%)!important;
+}
+body.night-mode{
+background:linear-gradient(180deg,#0f172a 0%,#1e1b4b 35%,#312e81 100%)!important;
+color:#f8fafc!important;
+}
+body.night-mode .main-card,
+body.night-mode .card-section,
+body.night-mode .feature-card,
+body.night-mode .date-card{
+background:rgba(30,41,59,.75)!important;
+color:#f8fafc!important;
+backdrop-filter:blur(18px);
+}
+body.night-mode .task-title,
+body.night-mode .today-title h2,
+body.night-mode h2,
+body.night-mode h3{
+color:#fff!important;
+}
+body.night-mode .task-note,
+body.night-mode p,
+body.night-mode span{
+color:#cbd5e1!important;
+}
+.cinematic-bg{
+position:fixed;
+inset:0;
+pointer-events:none;
+overflow:hidden;
+z-index:-1;
+}
+.wave{
+position:absolute;
+bottom:-20px;
+left:-10%;
+width:120%;
+height:160px;
+background:rgba(255,255,255,.18);
+border-radius:40%;
+animation:waveMove 18s linear infinite;
+filter:blur(8px);
+}
+.wave2{
+bottom:20px;
+animation-duration:24s;
+opacity:.6;
+}
+@keyframes waveMove{
+0%{transform:translateX(0)}
+50%{transform:translateX(-5%)}
+100%{transform:translateX(0)}
+}
+.float-particle{
+position:absolute;
+width:6px;height:6px;border-radius:50%;
+background:rgba(255,255,255,.4);
+animation:floaty 10s linear infinite;
+}
+@keyframes floaty{
+0%{transform:translateY(100vh) scale(0.2);opacity:0}
+10%{opacity:1}
+100%{transform:translateY(-20vh) scale(1);opacity:0}
+}
+.energy-popup{
+position:fixed;
+inset:0;
+background:rgba(15,23,42,.45);
+backdrop-filter:blur(10px);
+z-index:99998;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+.energy-card{
+background:rgba(255,255,255,.94);
+border-radius:32px;
+padding:24px;
+width:100%;
+max-width:360px;
+text-align:center;
+box-shadow:0 20px 60px rgba(0,0,0,.22);
+}
+.energy-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:18px;
+}
+.energy-btn{
+border:none;
+border-radius:18px;
+padding:14px 10px;
+font-weight:900;
+font-size:14px;
+background:linear-gradient(135deg,#fdf2f8,#eef2ff);
+color:#312e81;
+}
+.weather-card{
+margin:0 16px 18px;
+padding:16px;
+border-radius:24px;
+background:rgba(255,255,255,.84);
+backdrop-filter:blur(16px);
+box-shadow:0 12px 28px rgba(0,0,0,.08);
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+}
+.weather-main{
+font-size:18px;
+font-weight:900;
+color:#312e81;
+}
+.weather-note{
+font-size:13px;
+line-height:1.45;
+color:#4b5563;
+margin-top:4px;
+}
+.weather-icon{
+font-size:44px;
+}
+.tiny-win{
+position:fixed;
+left:50%;
+transform:translateX(-50%);
+bottom:100px;
+background:linear-gradient(135deg,#fb7185,#a855f7);
+color:#fff;
+padding:14px 18px;
+border-radius:20px;
+font-weight:900;
+font-size:14px;
+z-index:9999;
+box-shadow:0 18px 40px rgba(0,0,0,.18);
+opacity:0;
+pointer-events:none;
+transition:.35s ease;
+}
+.tiny-win.show{
+opacity:1;
+bottom:118px;
+}
+.recovery-card{
+margin:0 16px 18px;
+padding:18px;
+border-radius:28px;
+background:rgba(255,255,255,.88);
+box-shadow:0 12px 28px rgba(0,0,0,.08);
+}
+.analytics-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:14px;
+}
+.analytics-item{
+padding:14px;
+border-radius:20px;
+background:linear-gradient(135deg,#f0fdfa,#eef2ff);
+}
+.analytics-item b{
+display:block;
+font-size:22px;
+color:#312e81;
+}
+.analytics-item span{
+font-size:12px;
+color:#6b7280;
+font-weight:700;
+}
+.balance-wheel{
+width:230px;
+height:230px;
+border-radius:50%;
+margin:16px auto;
+background:conic-gradient(
+#38bdf8 0 50deg,
+#f472b6 50deg 100deg,
+#facc15 100deg 150deg,
+#4ade80 150deg 210deg,
+#a78bfa 210deg 270deg,
+#fb7185 270deg 320deg,
+#2dd4bf 320deg 360deg
+);
+display:grid;
+place-items:center;
+box-shadow:0 18px 40px rgba(0,0,0,.10);
+}
+.balance-center{
+width:120px;
+height:120px;
+border-radius:50%;
+background:#fff;
+display:grid;
+place-items:center;
+font-weight:900;
+font-size:18px;
+color:#312e81;
+text-align:center;
+}
+.quote-card{
+margin:0 16px 18px;
+padding:18px;
+border-radius:24px;
+background:linear-gradient(135deg,#fdf2f8,#eef2ff);
+font-style:italic;
+font-size:18px;
+line-height:1.6;
+color:#312e81;
+box-shadow:0 12px 28px rgba(0,0,0,.08);
+}
+.audio-card{
+display:flex;
+gap:10px;
+margin-top:12px;
+}
+.audio-btn{
+flex:1;
+border:none;
+padding:14px;
+border-radius:18px;
+font-weight:900;
+background:linear-gradient(135deg,#fb7185,#38bdf8);
+color:#fff;
+}
+.story-card{
+margin:0 16px 18px;
+padding:20px;
+border-radius:30px;
+background:linear-gradient(135deg,#fff7ed,#fdf2f8,#eef2ff);
+box-shadow:0 12px 28px rgba(0,0,0,.08);
+}
+.story-list{
+margin-top:12px;
+display:grid;
+gap:8px;
+}
+.story-item{
+padding:12px;
+border-radius:16px;
+background:rgba(255,255,255,.72);
+font-size:14px;
+}
+.offline-btn{
+width:calc(100% - 32px);
+margin:0 16px 18px;
+border:none;
+padding:16px;
+border-radius:24px;
+background:linear-gradient(135deg,#0f172a,#312e81);
+color:#fff;
+font-size:16px;
+font-weight:900;
+}
+body.healing-mode *{
+transition:.35s ease;
+}
+body.healing-mode .feature-grid,
+body.healing-mode .analytics-grid,
+body.healing-mode .bottom-nav,
+body.healing-mode .tabs,
+body.healing-mode .timeline{
+opacity:.08;
+pointer-events:none;
+filter:blur(2px);
+}
+body.healing-mode{
+background:#0f172a!important;
+}
+body.healing-mode .card-section,
+body.healing-mode .main-card,
+body.healing-mode .date-card{
+background:rgba(15,23,42,.88)!important;
+color:#fff!important;
+}
+.sound-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:12px;
+}
+.sound-btn{
+border:none;
+padding:14px;
+border-radius:18px;
+background:linear-gradient(135deg,#dbeafe,#fce7f3);
+font-weight:900;
+color:#312e81;
+}
+.photo-upload{
+margin-top:12px;
+padding:18px;
+border:2px dashed #c4b5fd;
+border-radius:20px;
+text-align:center;
+background:rgba(255,255,255,.55);
+}
+
+
+/* VOICE JOURNAL RECORD FIX */
+.voice-status{
+margin-top:10px;
+font-size:13px;
+font-weight:800;
+color:#7c3aed;
+line-height:1.5;
+}
+.voice-player{
+width:100%;
+margin-top:12px;
+display:none;
+}
+.audio-btn.recording{
+background:linear-gradient(135deg,#ef4444,#fb7185)!important;
+animation:pulseRecord 1s ease-in-out infinite;
+}
+@keyframes pulseRecord{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.035);}
+}
+
+
+/* WEEK 6 NOTIFICATION CENTER */
+.notification-card{
+margin:0 16px 18px;
+padding:18px;
+border-radius:28px;
+background:rgba(255,255,255,.90);
+box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+.notification-card h2{
+color:#312e81;
+margin-bottom:6px;
+}
+.notification-card p{
+font-size:14px;
+line-height:1.55;
+color:#4b5563;
+}
+.notif-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:14px;
+}
+.notif-btn{
+border:none;
+border-radius:18px;
+padding:13px 10px;
+font-size:13px;
+font-weight:900;
+background:linear-gradient(135deg,#fdf2f8,#e0f2fe);
+color:#312e81;
+}
+.notif-btn.primary{
+background:linear-gradient(135deg,#fb7185,#38bdf8,#a78bfa);
+color:#fff;
+}
+.notif-status{
+margin-top:10px;
+font-size:13px;
+font-weight:800;
+color:#7c3aed;
+line-height:1.5;
+}
+
+
+/* FEATURE MENU + NOTIFICATION PANEL */
+.bell-btn{position:relative}
+.notif-badge{
+position:absolute;right:-4px;top:-4px;
+background:#ec4899;color:white;border-radius:999px;
+font-size:11px;font-weight:950;min-width:20px;height:20px;
+display:flex;align-items:center;justify-content:center;
+border:2px solid #fff;
+}
+.side-overlay,.notif-overlay{
+position:fixed;inset:0;background:rgba(15,23,42,.32);
+backdrop-filter:blur(5px);z-index:99990;display:none;
+}
+.side-overlay.show,.notif-overlay.show{display:block}
+.side-menu{
+position:fixed;left:0;top:0;bottom:0;width:82%;max-width:330px;
+background:rgba(255,255,255,.94);backdrop-filter:blur(20px);
+z-index:99991;border-top-right-radius:26px;border-bottom-right-radius:26px;
+box-shadow:18px 0 50px rgba(0,0,0,.18);
+padding:18px 14px;overflow-y:auto;transform:translateX(-105%);
+transition:transform .25s ease;
+}
+.side-menu.show{transform:translateX(0)}
+.side-close,.notif-close{
+border:none;width:42px;height:42px;border-radius:50%;
+background:#f5f3ff;color:#312e81;font-size:24px;
+}
+.side-title{font-size:17px;font-weight:950;color:#312e81;margin:14px 8px 16px}
+.menu-section{font-size:11px;color:#7c3aed;text-transform:uppercase;letter-spacing:1px;font-weight:950;margin:18px 8px 8px}
+.menu-item{
+width:100%;border:none;background:transparent;display:flex;align-items:center;
+gap:12px;padding:12px 10px;border-radius:16px;color:#1e1b4b;
+font-size:14px;font-weight:800;text-align:left;
+}
+.menu-item:active,.menu-item.active{background:linear-gradient(135deg,#fdf2f8,#eef2ff)}
+.menu-icon{font-size:22px;width:28px;text-align:center}
+.menu-badge{margin-left:auto;background:#ec4899;color:#fff;border-radius:999px;font-size:11px;padding:2px 7px}
+.menu-bottom{margin-top:18px;border-top:1px solid #ede9fe;padding-top:12px}
+.notif-panel{
+position:fixed;right:12px;top:86px;width:calc(100% - 24px);max-width:390px;
+background:rgba(255,255,255,.96);backdrop-filter:blur(20px);
+z-index:99992;border-radius:26px;box-shadow:0 20px 55px rgba(0,0,0,.20);
+padding:16px;display:none;
+}
+.notif-panel.show{display:block}
+.notif-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.notif-head h3{font-size:18px;color:#312e81}
+.mark-read{border:none;background:transparent;color:#ec4899;font-size:12px;font-weight:850}
+.notif-item{
+display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;
+padding:12px 0;border-bottom:1px solid #f3f4f6;
+}
+.notif-round{
+width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+font-size:24px;background:#fdf2f8;border:1px solid #fbcfe8;
+}
+.notif-title{font-size:13px;font-weight:950;color:#1e1b4b}
+.notif-body{font-size:12px;color:#4b5563;line-height:1.35;margin-top:2px}
+.notif-time{font-size:10px;color:#9ca3af;white-space:nowrap}
+.notif-dot{width:7px;height:7px;border-radius:50%;background:#ec4899;margin:4px auto 0}
+.notif-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.notif-action{
+border:none;border-radius:16px;padding:12px 8px;font-size:12px;font-weight:900;
+background:linear-gradient(135deg,#fdf2f8,#e0f2fe);color:#312e81;
+}
+.notif-action.primary{background:linear-gradient(135deg,#fb7185,#38bdf8,#a78bfa);color:#fff}
+@media(min-width:700px){
+.side-menu{width:300px}
+.notif-panel{right:24px;top:96px}
+}
+
+
+/* ALIVE UPGRADE: SOUNDSCAPES, SMART UI, TIMELINE, SCENES */
+.smart-ui-banner{
+margin:0 16px 18px;
+padding:16px;
+border-radius:26px;
+background:linear-gradient(135deg,#fdf2f8,#e0f2fe,#f0fdfa);
+box-shadow:0 12px 28px rgba(0,0,0,.08);
+}
+.smart-ui-title{font-size:17px;font-weight:950;color:#312e81}
+.smart-ui-note{font-size:13px;color:#4b5563;line-height:1.45;margin-top:4px}
+.scene-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin:0 16px 18px;
+}
+.scene-card{
+position:relative;
+height:145px;
+border-radius:28px;
+overflow:hidden;
+box-shadow:0 16px 36px rgba(0,0,0,.12);
+background:linear-gradient(135deg,#bae6fd,#fbcfe8);
+}
+.scene-card span{
+position:absolute;left:14px;bottom:12px;
+font-weight:950;color:#312e81;background:rgba(255,255,255,.72);
+padding:7px 10px;border-radius:999px;font-size:12px;
+}
+.scene-sunset{background:linear-gradient(180deg,#fdba74,#fbcfe8,#a78bfa)}
+.scene-waves{background:linear-gradient(180deg,#7dd3fc,#bae6fd,#ecfeff)}
+.scene-stars{background:linear-gradient(180deg,#111827,#312e81,#7c3aed)}
+.scene-lantern{background:linear-gradient(180deg,#0f172a,#7c2d12,#f59e0b)}
+.scene-card:before{
+content:"";position:absolute;inset:auto -20% 18px -20%;height:48px;
+background:rgba(255,255,255,.35);border-radius:50%;
+animation:sceneWave 5s ease-in-out infinite;
+}
+.scene-sunset:after{
+content:"";position:absolute;width:54px;height:54px;border-radius:50%;
+background:#fde68a;right:22px;top:30px;box-shadow:0 0 30px #fbbf24;
+animation:softPulse 4s ease-in-out infinite;
+}
+.scene-stars:after{
+content:"✦ ✧ ✦";position:absolute;right:18px;top:24px;color:#fff;font-size:28px;
+animation:twinkle 2.4s ease-in-out infinite;
+}
+.scene-lantern:after{
+content:"🏮";position:absolute;right:26px;top:28px;font-size:48px;
+animation:softPulse 3s ease-in-out infinite;
+}
+@keyframes sceneWave{0%,100%{transform:translateX(0)}50%{transform:translateX(7%)}}
+@keyframes softPulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.08);opacity:1}}
+@keyframes twinkle{0%,100%{opacity:.45}50%{opacity:1}}
+.music-card,.timeline-card{
+margin:0 16px 18px;
+padding:18px;
+border-radius:28px;
+background:rgba(255,255,255,.90);
+box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+.music-grid{
+display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;
+}
+.music-link{
+display:block;text-decoration:none;text-align:center;
+padding:13px 10px;border-radius:18px;font-weight:950;
+background:linear-gradient(135deg,#fdf2f8,#e0f2fe);color:#312e81;
+}
+.timeline-list{display:grid;gap:10px;margin-top:12px}
+.timeline-item{
+display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:start;
+padding:12px;border-radius:18px;background:linear-gradient(135deg,#fff7ed,#fdf2f8);
+}
+.timeline-icon{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:#fff;font-size:22px}
+.timeline-title{font-size:14px;font-weight:950;color:#312e81}
+.timeline-note{font-size:12px;color:#4b5563;line-height:1.4;margin-top:2px}
+.sound-btn.active-sound{
+background:linear-gradient(135deg,#fb7185,#38bdf8,#a78bfa)!important;color:#fff!important;
+animation:softPulse 2s ease-in-out infinite;
+}
+.sound-status{
+margin-top:12px;font-size:13px;font-weight:850;color:#7c3aed;line-height:1.45;
+}
+body.energy-exhausted .timeline,
+body.energy-exhausted .feature-grid{
+opacity:.35;filter:saturate(.7);
+}
+body.energy-exhausted .smart-ui-banner{
+background:linear-gradient(135deg,#e0e7ff,#f5f3ff)!important;
+}
+body.energy-low .app{
+filter:saturate(.9);
+}
+body.energy-social .scene-card,
+body.energy-social .feature-card{
+animation:softPulse 5s ease-in-out infinite;
+}
+body.energy-ambitious .task-row.work{
+box-shadow:0 0 0 2px rgba(56,189,248,.28);
+}
+
+
+/* FULL AUDIT REPAIR LAYER */
+.audit-status{
+margin:0 16px 18px;
+padding:12px 14px;
+border-radius:18px;
+background:linear-gradient(135deg,#ecfeff,#fdf2f8);
+border:1px solid rgba(196,181,253,.55);
+font-size:12px;
+font-weight:850;
+color:#312e81;
+line-height:1.45;
+}
+#energyPopup.audit-hidden{display:none!important;}
+.sound-btn.audit-active,
+.notif-action.audit-active{
+background:linear-gradient(135deg,#fb7185,#38bdf8,#a78bfa)!important;
+color:#fff!important;
+box-shadow:0 10px 24px rgba(236,72,153,.18)!important;
+}
+.timeline-item.audit-added{
+animation:auditPop .35s ease;
+}
+@keyframes auditPop{
+from{transform:translateY(8px);opacity:0}
+to{transform:translateY(0);opacity:1}
+}
+.menu-item{cursor:pointer}
+.circle-btn{cursor:pointer}
+
+</style>
+</head>
+<body>
+<div class="opening-overlay" id="openingOverlay">
+  <div class="opening-card">
+    <div style="font-size:46px">🌺</div>
+    <h2>Hi, Hadeer</h2>
+    <p>Vacation Week 6 is for joy, rest, tiny responsibilities, and becoming yourself again.</p>
+    <button class="primary-btn" onclick="document.getElementById('openingOverlay').classList.add('hide')">Start my day ✨</button>
+  </div>
+</div>
+
+
+<div class="side-overlay" id="sideOverlay" onclick="closeFeatureMenu()"></div>
+<aside class="side-menu" id="sideMenu">
+  <button class="side-close" type="button" onclick="closeFeatureMenu()">×</button>
+  <div class="side-title">All Features 💜</div>
+
+  <div class="menu-section">Main</div>
+  <button class="menu-item active" onclick="goTopClose()"><span class="menu-icon">🏠</span>Home</button>
+  <button class="menu-item" onclick="jumpMenu('.main-card')"><span class="menu-icon">☀️</span>Today</button>
+  <button class="menu-item" onclick="jumpMenu('.main-card')"><span class="menu-icon">🗓️</span>Week Plan</button>
+
+  <div class="menu-section">Well-being</div>
+  <button class="menu-item" onclick="openEnergyAgain()"><span class="menu-icon">🔋</span>Energy Check</button>
+  <button class="menu-item" onclick="jumpMenu('#moodCard')"><span class="menu-icon">🙂</span>Mood Tracker</button>
+  <button class="menu-item" onclick="jumpMenu('.recovery-card')"><span class="menu-icon">🌿</span>Recovery Analytics</button>
+  <button class="menu-item" onclick="jumpMenu('.balance-wheel')"><span class="menu-icon">⚖️</span>Life Balance Wheel</button>
+
+  <div class="menu-section">Reflection</div>
+  <button class="menu-item" onclick="jumpMenu('#feltGoodCard')"><span class="menu-icon">💗</span>Journal</button>
+  <button class="menu-item" onclick="jumpMenu('#recordBtn')"><span class="menu-icon">🎤</span>Voice Notes</button>
+  <button class="menu-item" onclick="jumpMenu('.photo-upload')"><span class="menu-icon">📸</span>Photo Memories</button>
+  <button class="menu-item" onclick="jumpMenu('.story-card')"><span class="menu-icon">📖</span>Weekly Story</button>
+
+  <div class="menu-section">Support</div>
+  <button class="menu-item" onclick="jumpMenu('#dynamicQuote')"><span class="menu-icon">💜</span>AI Hadeer</button>
+  <button class="menu-item" onclick="jumpMenu('#dynamicQuote')"><span class="menu-icon">💭</span>Dynamic Quotes</button>
+  <button class="menu-item" onclick="showTinyWinManual()"><span class="menu-icon">🏆</span>Tiny Wins</button>
+
+  <div class="menu-section">Experiences</div>
+  <button class="menu-item" onclick="jumpMenu('.sound-grid')"><span class="menu-icon">🎵</span>Soundscapes</button>
+  <button class="menu-item" onclick="toggleHealingMode();closeFeatureMenu();"><span class="menu-icon">🪷</span>Offline Healing</button>
+  <button class="menu-item" onclick="jumpMenu('.weather-card')"><span class="menu-icon">🌤️</span>Weather & Mood</button>
+
+  <div class="menu-section">More</div>
+  <button class="menu-item" onclick="openNotifPanel();closeFeatureMenu();"><span class="menu-icon">🔔</span>Notifications <span class="menu-badge">3</span></button>
+  <button class="menu-item" onclick="jumpMenu('#notificationCard')"><span class="menu-icon">⚙️</span>Notification Settings</button>
+  <button class="menu-item" onclick="alert('Week 6 is your recovery space: soft plans, joy, prayer, tiny commitments, and memory keeping.')"><span class="menu-icon">❔</span>Help & Guide</button>
+
+  <div class="menu-bottom">
+    <button class="menu-item" onclick="closeFeatureMenu()"><span class="menu-icon">×</span>Close</button>
+  </div>
+</aside>
+
+<div class="notif-overlay" id="notifOverlay" onclick="closeNotifPanel()"></div>
+<section class="notif-panel" id="notifPanel">
+  <div class="notif-head">
+    <h3>Notifications</h3>
+    <button class="mark-read" onclick="markAllRead()">Mark all as read</button>
+  </div>
+  <div class="notif-item">
+    <div class="notif-round">💗</div>
+    <div><div class="notif-title">Time to take care of you</div><div class="notif-body">Your well-being matters. Take a mindful break.</div></div>
+    <div><div class="notif-time">now</div><div class="notif-dot"></div></div>
+  </div>
+  <div class="notif-item">
+    <div class="notif-round">☀️</div>
+    <div><div class="notif-title">Go outside & enjoy</div><div class="notif-body">Perfect weather for a walk or café.</div></div>
+    <div><div class="notif-time">1h</div><div class="notif-dot"></div></div>
+  </div>
+  <div class="notif-item">
+    <div class="notif-round">🌙</div>
+    <div><div class="notif-title">Evening reflection</div><div class="notif-body">What made you feel more like yourself today?</div></div>
+    <div><div class="notif-time">2h</div><div class="notif-dot"></div></div>
+  </div>
+  <div class="notif-actions">
+    <button class="notif-action primary" onclick="enableWeek6Notifications()">Enable</button>
+    <button class="notif-action" onclick="sendTestNotification()">Test</button>
+    <button class="notif-action" onclick="scheduleSoftReminder('mfva')">MFVA</button>
+    <button class="notif-action" onclick="scheduleSoftReminder('joy')">Joy</button>
+  </div>
+</section>
+
+<div class="app">
+  <header class="beach-head">
+    <div class="topbar">
+      <button class="circle-btn" id="menuBtn" type="button" onclick="openFeatureMenu()">☰</button>
+      <button class="circle-btn bell-btn" id="bellBtn" type="button" onclick="openNotifPanel()">🔔<span class="notif-badge" id="notifBadge">3</span></button>
+    </div>
+    <div class="hello">
+      <h1>Hi, Hadeer 🌺</h1>
+      <p>Vacation Week 6 🌴</p>
+    </div>
+  </header>
+
+  <section class="date-card">
+    <div class="date-grid">
+      <div class="date-cell"><div class="date-icon">🗓️</div><div><b id="gregDate">24 May 2026</b><span id="gregDay">Sunday</span></div></div>
+      <div class="date-cell hijri"><div class="date-icon">🌙</div><div><b id="hijriDate">7 Dhul Hijjah</b><span>1447 AH</span></div></div>
+    </div>
+    <div class="clock">🕘 <span id="clockNow">--:--</span> · Cairo, Egypt</div>
+  </section>
+
+  <section class="rest-banner"><div class="heart">💜</div><p>You are not required to earn rest.</p></section>
+
+  <nav class="tabs"><button class="tab-btn active" data-day="sun"><span>Sun</span><small>24 May</small></button><button class="tab-btn " data-day="mon"><span>Mon</span><small>25 May</small></button><button class="tab-btn " data-day="tue"><span>Tue</span><small>26 May</small></button><button class="tab-btn " data-day="wed"><span>Wed</span><small>27 May</small></button><button class="tab-btn " data-day="thu"><span>Thu</span><small>28 May</small></button><button class="tab-btn " data-day="fri"><span>Fri</span><small>29 May</small></button><button class="tab-btn " data-day="sat"><span>Sat</span><small>30 May</small></button></nav>
+
+  <main class="main-card">
+    
+    <section class="day-panel active" id="panel-sun">
+      <div class="today-title">
+        <div>
+          <h2>Sunday ☀️</h2>
+          <p>24 May 2026 · 7 Dhul Hijjah 1447 AH</p>
+        </div>
+        <button class="mode-pill">🏖️ Vacation Mode</button>
+      </div>
+      <div class="hero-task">
+        <div class="hero-icon">🏖️</div>
+        <div>
+          <span>Right now 🌿</span>
+          <h3 id="now-title-sun">MFVA course — 1 hour</h3>
+          <p id="now-note-sun">Keep it light and focused. One hour only.</p>
+        </div>
+        <div class="hero-count">soft</div>
+      </div>
+      <div class="quick-grid">
+        <button onclick="scrollToCard('prayerCard')">☀️<span>Prayer</span></button>
+        <button onclick="scrollToCard('feltGoodCard')">💗<span>Felt Good</span></button>
+        <button onclick="scrollToCard('joyCard')">🎲<span>Joy Ideas</span></button>
+        <button onclick="scrollToCard('memoryCard')">📷<span>Memory</span></button>
+      </div>
+      <div class="now-next">
+        <div><b>Now 🌿</b><span id="now-mini-sun">MFVA course — 1 hour</span></div>
+        <div><b>Later maybe ✨</b><span id="next-mini-sun">Credit case — 2 hours</span></div>
+      </div>
+      <div class="timeline">
+        
+        <label class="task-row work">
+          <input type="checkbox" class="task-check" data-day="sun" data-title="MFVA course — 1 hour">
+          <div class="task-icon">📘</div>
+          <div class="task-time">9:00 AM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">MFVA course — 1 hour</div>
+            <div class="task-note">Keep it light and focused. One hour only.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row work">
+          <input type="checkbox" class="task-check" data-day="sun" data-title="Credit case — 2 hours">
+          <div class="task-icon">💼</div>
+          <div class="task-time">10:30 AM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Credit case — 2 hours</div>
+            <div class="task-note">Finish the core analysis so it is ready for Monday discussion.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="sun" data-title="Brunch / order something nice">
+          <div class="task-icon">🥐</div>
+          <div class="task-time">12:30 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Brunch / order something nice</div>
+            <div class="task-note">Eat properly and make it feel like vacation.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="sun" data-title="Home reset — 30 minutes">
+          <div class="task-icon">🪴</div>
+          <div class="task-time">1:15 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Home reset — 30 minutes</div>
+            <div class="task-note">Small tidy-up only: dishes, laundry, quick room reset.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="sun" data-title="TV / comfort show">
+          <div class="task-icon">📺</div>
+          <div class="task-time">2:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">TV / comfort show</div>
+            <div class="task-note">No guilt. This is part of recovery.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="sun" data-title="Go out or walk">
+          <div class="task-icon">🚶‍♀️</div>
+          <div class="task-time">4:30 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Go out or walk</div>
+            <div class="task-note">Café, mall walk, drive with music, or a simple errand outside.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="sun" data-title="Dinner + movie night">
+          <div class="task-icon">🍿</div>
+          <div class="task-time">7:30 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Dinner + movie night</div>
+            <div class="task-note">At home or outside. Choose what feels fun.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="sun" data-title="Reading + wind down">
+          <div class="task-icon">📖</div>
+          <div class="task-time">10:30 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Reading + wind down</div>
+            <div class="task-note">Read because you want to, not because you should.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+      </div>
+    </section>
+    
+    <section class="day-panel " id="panel-mon">
+      <div class="today-title">
+        <div>
+          <h2>Monday ☀️</h2>
+          <p>25 May 2026 · 8 Dhul Hijjah 1447 AH</p>
+        </div>
+        <button class="mode-pill">🏖️ Vacation Mode</button>
+      </div>
+      <div class="hero-task">
+        <div class="hero-icon">🏖️</div>
+        <div>
+          <span>Right now 🌿</span>
+          <h3 id="now-title-mon">Wake naturally</h3>
+          <p id="now-note-mon">Soft start before the work discussion.</p>
+        </div>
+        <div class="hero-count">soft</div>
+      </div>
+      <div class="quick-grid">
+        <button onclick="scrollToCard('prayerCard')">☀️<span>Prayer</span></button>
+        <button onclick="scrollToCard('feltGoodCard')">💗<span>Felt Good</span></button>
+        <button onclick="scrollToCard('joyCard')">🎲<span>Joy Ideas</span></button>
+        <button onclick="scrollToCard('memoryCard')">📷<span>Memory</span></button>
+      </div>
+      <div class="now-next">
+        <div><b>Now 🌿</b><span id="now-mini-mon">Wake naturally</span></div>
+        <div><b>Later maybe ✨</b><span id="next-mini-mon">Credit case discussion</span></div>
+      </div>
+      <div class="timeline">
+        
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="mon" data-title="Wake naturally">
+          <div class="task-icon">🌤️</div>
+          <div class="task-time">8:00 AM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Wake naturally</div>
+            <div class="task-note">Soft start before the work discussion.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row work">
+          <input type="checkbox" class="task-check" data-day="mon" data-title="Credit case discussion">
+          <div class="task-icon">💼</div>
+          <div class="task-time">9:00 AM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Credit case discussion</div>
+            <div class="task-note">Discuss the case Monday morning, capture only required follow-ups.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row work">
+          <input type="checkbox" class="task-check" data-day="mon" data-title="Light follow-up / send notes">
+          <div class="task-icon">📝</div>
+          <div class="task-time">10:30 AM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Light follow-up / send notes</div>
+            <div class="task-note">Maximum one hour if needed. Then close work mentally.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row work">
+          <input type="checkbox" class="task-check" data-day="mon" data-title="MFVA course — 1 hour">
+          <div class="task-icon">📘</div>
+          <div class="task-time">12:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">MFVA course — 1 hour</div>
+            <div class="task-note">Small daily commitment, then done.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="mon" data-title="Lunch outside or nice meal at home">
+          <div class="task-icon">🍝</div>
+          <div class="task-time">1:30 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Lunch outside or nice meal at home</div>
+            <div class="task-note">Reward yourself for closing the work item.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="mon" data-title="Rest block">
+          <div class="task-icon">🛋️</div>
+          <div class="task-time">3:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Rest block</div>
+            <div class="task-note">Nap, TV, silence, or doing absolutely nothing.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="mon" data-title="Social touchpoint">
+          <div class="task-icon">💬</div>
+          <div class="task-time">5:30 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Social touchpoint</div>
+            <div class="task-note">Call a friend, message someone, or plan an outing.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="mon" data-title="Easy evening">
+          <div class="task-icon">🌙</div>
+          <div class="task-time">8:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Easy evening</div>
+            <div class="task-note">Dinner, series, skincare, reading, peaceful night.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="mon" data-title="Gentle reflection">
+          <div class="task-icon">✨</div>
+          <div class="task-time">10:30 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Gentle reflection</div>
+            <div class="task-note">Today I closed something and protected my week.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+      </div>
+    </section>
+    
+    <section class="day-panel " id="panel-tue">
+      <div class="today-title">
+        <div>
+          <h2>Tuesday ☀️</h2>
+          <p>26 May 2026 · 9 Dhul Hijjah 1447 AH</p>
+        </div>
+        <button class="mode-pill">🏖️ Vacation Mode</button>
+      </div>
+      <div class="hero-task">
+        <div class="hero-icon">🏖️</div>
+        <div>
+          <span>Right now 🌿</span>
+          <h3 id="now-title-tue">Recovery morning</h3>
+          <p id="now-note-tue">No pressure. Let the body slow down after closing the case.</p>
+        </div>
+        <div class="hero-count">soft</div>
+      </div>
+      <div class="quick-grid">
+        <button onclick="scrollToCard('prayerCard')">☀️<span>Prayer</span></button>
+        <button onclick="scrollToCard('feltGoodCard')">💗<span>Felt Good</span></button>
+        <button onclick="scrollToCard('joyCard')">🎲<span>Joy Ideas</span></button>
+        <button onclick="scrollToCard('memoryCard')">📷<span>Memory</span></button>
+      </div>
+      <div class="now-next">
+        <div><b>Now 🌿</b><span id="now-mini-tue">Recovery morning</span></div>
+        <div><b>Later maybe ✨</b><span id="next-mini-tue">MFVA course — 1 hour</span></div>
+      </div>
+      <div class="timeline">
+        
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="tue" data-title="Recovery morning">
+          <div class="task-icon">🌤️</div>
+          <div class="task-time">8:30 AM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Recovery morning</div>
+            <div class="task-note">No pressure. Let the body slow down after closing the case.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row work">
+          <input type="checkbox" class="task-check" data-day="tue" data-title="MFVA course — 1 hour">
+          <div class="task-icon">📘</div>
+          <div class="task-time">10:00 AM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">MFVA course — 1 hour</div>
+            <div class="task-note">Just one hour. Keep the promise small.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="tue" data-title="Home duty — 30 minutes">
+          <div class="task-icon">🪴</div>
+          <div class="task-time">11:30 AM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Home duty — 30 minutes</div>
+            <div class="task-note">Laundry, groceries, light cleaning, or one small task only.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="tue" data-title="Lunch + TV">
+          <div class="task-icon">📺</div>
+          <div class="task-time">1:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Lunch + TV</div>
+            <div class="task-note">Comfort, food, and no optimization.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="tue" data-title="Do absolutely nothing">
+          <div class="task-icon">🛋️</div>
+          <div class="task-time">3:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Do absolutely nothing</div>
+            <div class="task-note">This is intentionally scheduled.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="tue" data-title="Go outside">
+          <div class="task-icon">🚗</div>
+          <div class="task-time">5:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Go outside</div>
+            <div class="task-note">Café, drive, mall walk, bookstore, or cinema plan.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="tue" data-title="Movie / series night">
+          <div class="task-icon">🍿</div>
+          <div class="task-time">8:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Movie / series night</div>
+            <div class="task-note">Choose entertainment without guilt.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="tue" data-title="Read 10 pages">
+          <div class="task-icon">📖</div>
+          <div class="task-time">10:30 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Read 10 pages</div>
+            <div class="task-note">Optional. Stop whenever you want.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+      </div>
+    </section>
+    
+    <section class="day-panel " id="panel-wed">
+      <div class="today-title">
+        <div>
+          <h2>Wednesday ☀️</h2>
+          <p>27 May 2026 · 10 Dhul Hijjah 1447 AH</p>
+        </div>
+        <button class="mode-pill">🏖️ Vacation Mode</button>
+      </div>
+      <div class="hero-task">
+        <div class="hero-icon">🏖️</div>
+        <div>
+          <span>Right now 🌿</span>
+          <h3 id="now-title-wed">Slow start</h3>
+          <p id="now-note-wed">Coffee/tea, Quran, quiet home.</p>
+        </div>
+        <div class="hero-count">soft</div>
+      </div>
+      <div class="quick-grid">
+        <button onclick="scrollToCard('prayerCard')">☀️<span>Prayer</span></button>
+        <button onclick="scrollToCard('feltGoodCard')">💗<span>Felt Good</span></button>
+        <button onclick="scrollToCard('joyCard')">🎲<span>Joy Ideas</span></button>
+        <button onclick="scrollToCard('memoryCard')">📷<span>Memory</span></button>
+      </div>
+      <div class="now-next">
+        <div><b>Now 🌿</b><span id="now-mini-wed">Slow start</span></div>
+        <div><b>Later maybe ✨</b><span id="next-mini-wed">MFVA course — 1 hour</span></div>
+      </div>
+      <div class="timeline">
+        
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="wed" data-title="Slow start">
+          <div class="task-icon">☕</div>
+          <div class="task-time">8:30 AM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Slow start</div>
+            <div class="task-note">Coffee/tea, Quran, quiet home.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row work">
+          <input type="checkbox" class="task-check" data-day="wed" data-title="MFVA course — 1 hour">
+          <div class="task-icon">📘</div>
+          <div class="task-time">10:00 AM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">MFVA course — 1 hour</div>
+            <div class="task-note">Small focused study block only.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="wed" data-title="Plan a joy outing">
+          <div class="task-icon">🎲</div>
+          <div class="task-time">11:30 AM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Plan a joy outing</div>
+            <div class="task-note">Cinema, café, restaurant, or meet someone.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="wed" data-title="Lunch out / treat meal">
+          <div class="task-icon">🍣</div>
+          <div class="task-time">1:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Lunch out / treat meal</div>
+            <div class="task-note">Make the day feel different from work days.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="wed" data-title="Free time outside">
+          <div class="task-icon">🌴</div>
+          <div class="task-time">3:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Free time outside</div>
+            <div class="task-note">Walk, shop, sit in a café, or drive with music.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="wed" data-title="Home reset — 20 minutes">
+          <div class="task-icon">🪴</div>
+          <div class="task-time">6:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Home reset — 20 minutes</div>
+            <div class="task-note">Tiny reset so the home stays peaceful.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="wed" data-title="Social or cinema evening">
+          <div class="task-icon">🎬</div>
+          <div class="task-time">8:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Social or cinema evening</div>
+            <div class="task-note">Choose people or choose a movie. Both count.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="wed" data-title="Wind down slowly">
+          <div class="task-icon">🌙</div>
+          <div class="task-time">11:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Wind down slowly</div>
+            <div class="task-note">No guilt if you sleep late; it is vacation.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+      </div>
+    </section>
+    
+    <section class="day-panel " id="panel-thu">
+      <div class="today-title">
+        <div>
+          <h2>Thursday ☀️</h2>
+          <p>28 May 2026 · 11 Dhul Hijjah 1447 AH</p>
+        </div>
+        <button class="mode-pill">🏖️ Vacation Mode</button>
+      </div>
+      <div class="hero-task">
+        <div class="hero-icon">🏖️</div>
+        <div>
+          <span>Right now 🌿</span>
+          <h3 id="now-title-thu">Late wake-up allowed</h3>
+          <p id="now-note-thu">Let Thursday feel open and soft.</p>
+        </div>
+        <div class="hero-count">soft</div>
+      </div>
+      <div class="quick-grid">
+        <button onclick="scrollToCard('prayerCard')">☀️<span>Prayer</span></button>
+        <button onclick="scrollToCard('feltGoodCard')">💗<span>Felt Good</span></button>
+        <button onclick="scrollToCard('joyCard')">🎲<span>Joy Ideas</span></button>
+        <button onclick="scrollToCard('memoryCard')">📷<span>Memory</span></button>
+      </div>
+      <div class="now-next">
+        <div><b>Now 🌿</b><span id="now-mini-thu">Late wake-up allowed</span></div>
+        <div><b>Later maybe ✨</b><span id="next-mini-thu">MFVA course — 1 hour</span></div>
+      </div>
+      <div class="timeline">
+        
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="thu" data-title="Late wake-up allowed">
+          <div class="task-icon">🌤️</div>
+          <div class="task-time">9:00 AM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Late wake-up allowed</div>
+            <div class="task-note">Let Thursday feel open and soft.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row work">
+          <input type="checkbox" class="task-check" data-day="thu" data-title="MFVA course — 1 hour">
+          <div class="task-icon">📘</div>
+          <div class="task-time">10:30 AM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">MFVA course — 1 hour</div>
+            <div class="task-note">One hour, then close laptop.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="thu" data-title="Home duty — light">
+          <div class="task-icon">🪴</div>
+          <div class="task-time">12:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Home duty — light</div>
+            <div class="task-note">Groceries, laundry, or organizing one area.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="thu" data-title="Lunch + reading">
+          <div class="task-icon">📚</div>
+          <div class="task-time">1:30 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Lunch + reading</div>
+            <div class="task-note">Read something enjoyable, not academic.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="thu" data-title="Rest / nap / silence">
+          <div class="task-icon">🛋️</div>
+          <div class="task-time">3:30 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Rest / nap / silence</div>
+            <div class="task-note">Recovery is the task.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="thu" data-title="Go out for something nice">
+          <div class="task-icon">🧁</div>
+          <div class="task-time">5:30 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Go out for something nice</div>
+            <div class="task-note">Dessert, café, walk, or dinner planning.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="thu" data-title="TV / movie / comfort night">
+          <div class="task-icon">📺</div>
+          <div class="task-time">8:30 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">TV / movie / comfort night</div>
+            <div class="task-note">Soft evening at home if you want.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="thu" data-title="Journal: what felt good?">
+          <div class="task-icon">📝</div>
+          <div class="task-time">10:30 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Journal: what felt good?</div>
+            <div class="task-note">One line is enough.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+      </div>
+    </section>
+    
+    <section class="day-panel " id="panel-fri">
+      <div class="today-title">
+        <div>
+          <h2>Friday ☀️</h2>
+          <p>29 May 2026 · 12 Dhul Hijjah 1447 AH</p>
+        </div>
+        <button class="mode-pill">🏖️ Vacation Mode</button>
+      </div>
+      <div class="hero-task">
+        <div class="hero-icon">🏖️</div>
+        <div>
+          <span>Right now 🌿</span>
+          <h3 id="now-title-fri">Peaceful Friday morning</h3>
+          <p id="now-note-fri">Quran, slow breakfast, calm start.</p>
+        </div>
+        <div class="hero-count">soft</div>
+      </div>
+      <div class="quick-grid">
+        <button onclick="scrollToCard('prayerCard')">☀️<span>Prayer</span></button>
+        <button onclick="scrollToCard('feltGoodCard')">💗<span>Felt Good</span></button>
+        <button onclick="scrollToCard('joyCard')">🎲<span>Joy Ideas</span></button>
+        <button onclick="scrollToCard('memoryCard')">📷<span>Memory</span></button>
+      </div>
+      <div class="now-next">
+        <div><b>Now 🌿</b><span id="now-mini-fri">Peaceful Friday morning</span></div>
+        <div><b>Later maybe ✨</b><span id="next-mini-fri">MFVA course — 1 hour</span></div>
+      </div>
+      <div class="timeline">
+        
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="fri" data-title="Peaceful Friday morning">
+          <div class="task-icon">🌙</div>
+          <div class="task-time">8:30 AM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Peaceful Friday morning</div>
+            <div class="task-note">Quran, slow breakfast, calm start.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row work">
+          <input type="checkbox" class="task-check" data-day="fri" data-title="MFVA course — 1 hour">
+          <div class="task-icon">📘</div>
+          <div class="task-time">10:00 AM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">MFVA course — 1 hour</div>
+            <div class="task-note">Your only structured commitment today.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="fri" data-title="Friday prayer / spiritual reset">
+          <div class="task-icon">🕌</div>
+          <div class="task-time">12:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Friday prayer / spiritual reset</div>
+            <div class="task-note">Let Friday be spiritually grounding.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="fri" data-title="Lunch with a treat">
+          <div class="task-icon">🍽️</div>
+          <div class="task-time">1:30 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Lunch with a treat</div>
+            <div class="task-note">Cook/order/eat out — make it enjoyable.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="fri" data-title="Family call / check-in">
+          <div class="task-icon">📞</div>
+          <div class="task-time">3:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Family call / check-in</div>
+            <div class="task-note">Talk to family in your hometown if you feel like it.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="fri" data-title="Evening outing">
+          <div class="task-icon">🎬</div>
+          <div class="task-time">5:30 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Evening outing</div>
+            <div class="task-note">Cinema, dinner, café, or a drive.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="fri" data-title="Light entertainment">
+          <div class="task-icon">🍿</div>
+          <div class="task-time">8:30 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Light entertainment</div>
+            <div class="task-note">Series, movie, or reading.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="fri" data-title="Gratitude note">
+          <div class="task-icon">✨</div>
+          <div class="task-time">11:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Gratitude note</div>
+            <div class="task-note">What made me feel more like myself today?</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+      </div>
+    </section>
+    
+    <section class="day-panel " id="panel-sat">
+      <div class="today-title">
+        <div>
+          <h2>Saturday ☀️</h2>
+          <p>30 May 2026 · 13 Dhul Hijjah 1447 AH</p>
+        </div>
+        <button class="mode-pill">🏖️ Vacation Mode</button>
+      </div>
+      <div class="hero-task">
+        <div class="hero-icon">🏖️</div>
+        <div>
+          <span>Right now 🌿</span>
+          <h3 id="now-title-sat">Sleep in + slow morning</h3>
+          <p id="now-note-sat">Last vacation day. No rushing.</p>
+        </div>
+        <div class="hero-count">soft</div>
+      </div>
+      <div class="quick-grid">
+        <button onclick="scrollToCard('prayerCard')">☀️<span>Prayer</span></button>
+        <button onclick="scrollToCard('feltGoodCard')">💗<span>Felt Good</span></button>
+        <button onclick="scrollToCard('joyCard')">🎲<span>Joy Ideas</span></button>
+        <button onclick="scrollToCard('memoryCard')">📷<span>Memory</span></button>
+      </div>
+      <div class="now-next">
+        <div><b>Now 🌿</b><span id="now-mini-sat">Sleep in + slow morning</span></div>
+        <div><b>Later maybe ✨</b><span id="next-mini-sat">MFVA course — 1 hour</span></div>
+      </div>
+      <div class="timeline">
+        
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="sat" data-title="Sleep in + slow morning">
+          <div class="task-icon">🌤️</div>
+          <div class="task-time">9:00 AM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Sleep in + slow morning</div>
+            <div class="task-note">Last vacation day. No rushing.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row work">
+          <input type="checkbox" class="task-check" data-day="sat" data-title="MFVA course — 1 hour">
+          <div class="task-icon">📘</div>
+          <div class="task-time">10:30 AM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">MFVA course — 1 hour</div>
+            <div class="task-note">Close the week gently, no extra studying.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="sat" data-title="Home reset for next week">
+          <div class="task-icon">🪴</div>
+          <div class="task-time">12:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Home reset for next week</div>
+            <div class="task-note">Light cleaning, laundry, groceries, bag/work prep.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="sat" data-title="Favorite meal">
+          <div class="task-icon">🍝</div>
+          <div class="task-time">1:30 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Favorite meal</div>
+            <div class="task-note">End the week with something you enjoy.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="sat" data-title="Memory capsule time">
+          <div class="task-icon">📷</div>
+          <div class="task-time">3:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Memory capsule time</div>
+            <div class="task-note">What did this week teach you about rest?</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="sat" data-title="Final outing / walk">
+          <div class="task-icon">🌴</div>
+          <div class="task-time">5:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Final outing / walk</div>
+            <div class="task-note">End with fresh air, café, or a small adventure.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row joy">
+          <input type="checkbox" class="task-check" data-day="sat" data-title="Comfort evening">
+          <div class="task-icon">🛋️</div>
+          <div class="task-time">8:00 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Comfort evening</div>
+            <div class="task-note">Movie, skincare, reading, peaceful home.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+
+        <label class="task-row soft">
+          <input type="checkbox" class="task-check" data-day="sat" data-title="Soft preparation for return">
+          <div class="task-icon">🌙</div>
+          <div class="task-time">10:30 PM</div>
+          <div class="task-dot"></div>
+          <div class="task-main">
+            <div class="task-title">Soft preparation for return</div>
+            <div class="task-note">No panic. Just gentle transition back to life.</div>
+          </div>
+          <div class="task-arrow">›</div>
+        </label>
+      </div>
+    </section>
+    
+  </main>
+
+  <section class="feature-grid">
+    <button class="feature-card" onclick="scrollToCard('joyCard')"><div class="feature-img">🌴</div><div class="feature-body"><h3>Joy Ideas</h3><p>61 fun ideas to enjoy today</p></div></button>
+    <button class="feature-card" onclick="scrollToCard('memoryCard')"><div class="feature-img">📷</div><div class="feature-body"><h3>Memory Capsule</h3><p>Save your favorite moments</p></div></button>
+    <button class="feature-card" onclick="scrollToCard('feltGoodCard')"><div class="feature-img">🐚</div><div class="feature-body"><h3>Reflection</h3><p>Did I feel more like myself today?</p></div></button>
+    <button class="feature-card" onclick="scrollToCard('moodCard')"><div class="feature-img">⭐</div><div class="feature-body"><h3>Mood & Energy</h3><p>Check in with yourself</p></div></button>
+  </section>
+
+  
+<section class="notification-card" id="notificationCard">
+  <h2>🔔 Gentle Notifications</h2>
+  <p>Soft reminders only — MFVA, calm break, joy idea, and evening reflection.</p>
+  <div class="notif-grid">
+    <button class="notif-btn primary" type="button" onclick="enableWeek6Notifications()">Enable Notifications</button>
+    <button class="notif-btn" type="button" onclick="sendTestNotification()">Test Notification</button>
+    <button class="notif-btn" type="button" onclick="scheduleSoftReminder('mfva')">MFVA Reminder</button>
+    <button class="notif-btn" type="button" onclick="scheduleSoftReminder('joy')">Joy Reminder</button>
+  </div>
+  <div class="notif-status" id="notifStatus">Notifications are optional. Your browser may ask for permission.</div>
+</section>
+
+
+<section class="smart-ui-banner" id="adaptiveUiCard">
+  <div class="smart-ui-title">🌅 Smart Adaptive UI</div>
+  <div class="smart-ui-note" id="adaptiveUiNote">The app adapts to your time, energy, and mood — softer when you are low, brighter when you are social.</div>
+</section>
+
+<section class="scene-grid">
+  <div class="scene-card scene-sunset"><span>Animated Sunset</span></div>
+  <div class="scene-card scene-waves"><span>Ocean Waves</span></div>
+  <div class="scene-card scene-stars"><span>Night Stars</span></div>
+  <div class="scene-card scene-lantern"><span>Lantern Glow</span></div>
+</section>
+
+<section class="music-card" id="musicCard">
+  <h2 style="color:#312e81">🎵 Dynamic Music</h2>
+  <p style="color:#4b5563;line-height:1.5;margin-top:4px">Choose a playlist mood. These open music searches you can play from Spotify, YouTube, or Apple Music.</p>
+  <div class="music-grid">
+    <a class="music-link" target="_blank" href="https://open.spotify.com/search/soft%20beach%20instrumental">🌅 Morning Beach</a>
+    <a class="music-link" target="_blank" href="https://www.youtube.com/results?search_query=calm+piano+night+playlist">🌙 Night Piano</a>
+    <a class="music-link" target="_blank" href="https://open.spotify.com/search/ambient%20recovery%20playlist">💜 Low Mood Ambient</a>
+    <a class="music-link" target="_blank" href="https://www.youtube.com/results?search_query=uplifting+cafe+playlist">☕ Social Café</a>
+  </div>
+</section>
+
+<section class="timeline-card" id="memoryTimeline">
+  <h2 style="color:#312e81">📖 Emotional Memory Timeline</h2>
+  <p style="color:#4b5563;line-height:1.5;margin-top:4px">Your emotional journey archive: voice notes, moods, photos, reflections, quotes, and joy moments.</p>
+  <div class="timeline-list" id="timelineList">
+    <div class="timeline-item"><div class="timeline-icon">🎙️</div><div><div class="timeline-title">Voice note</div><div class="timeline-note">Record how today felt and it will become part of your archive.</div></div></div>
+    <div class="timeline-item"><div class="timeline-icon">💗</div><div><div class="timeline-title">Mood snapshot</div><div class="timeline-note">Energy and mood choices shape your app experience.</div></div></div>
+    <div class="timeline-item"><div class="timeline-icon">📸</div><div><div class="timeline-title">Photo memory</div><div class="timeline-note">Café, sunset, cinema ticket, meal, or walk.</div></div></div>
+    <div class="timeline-item"><div class="timeline-icon">🌴</div><div><div class="timeline-title">Joy moment</div><div class="timeline-note">Random joy ideas you try become emotional evidence.</div></div></div>
+  </div>
+</section>
+
+<section class="card-section" id="joyCard"><h2>🎲 Random Joy Generator</h2><p>Tap when you don’t know what to do.</p><div class="rj-result" id="joyResult">Let the day choose something soft for you.</div><button class="primary-btn" onclick="randomJoy()">Give me a joy idea ✨</button></section>
+
+  <section class="card-section" id="prayerCard"><h2>☀️ Prayer & calm</h2><p style="line-height:1.6;color:#4b5563">Use this as a soft spiritual pause. Quran, Zekr, or a slow prayer all count.</p><textarea placeholder="Today’s good deed or spiritual note..."></textarea></section>
+
+  <section class="card-section" id="feltGoodCard"><h2>💗 Felt Good Journal</h2><p>Today felt good because...</p><textarea placeholder="I laughed, rested, watched something fun, prayed calmly..."></textarea></section>
+
+  <section class="card-section" id="moodCard"><h2>⭐ Mood & Energy</h2><p>Check in softly. No judgment.</p><textarea placeholder="My mood today is..."></textarea></section>
+
+  <section class="card-section" id="memoryCard"><h2>📷 Memory Capsule</h2>
+    <input type="text" placeholder="Favorite moment">
+    <input type="text" placeholder="Best outing">
+    <input type="text" placeholder="What relaxed me most?">
+    <textarea placeholder="What did this week teach me about myself?"></textarea>
+    <textarea placeholder="What do I want to keep after vacation?"></textarea>
+  </section>
+</div>
+
+
+<div class="cinematic-bg">
+  <div class="wave"></div>
+  <div class="wave wave2"></div>
+  <div class="float-particle" style="left:10%;animation-delay:0s"></div>
+  <div class="float-particle" style="left:30%;animation-delay:2s"></div>
+  <div class="float-particle" style="left:60%;animation-delay:5s"></div>
+  <div class="float-particle" style="left:80%;animation-delay:7s"></div>
+</div>
+
+<div class="energy-popup" id="energyPopup">
+  <div class="energy-card">
+    <div style="font-size:42px">🔋</div>
+    <h2 style="margin-top:8px;color:#312e81">What energy do you have today?</h2>
+    <p style="margin-top:6px;color:#6b7280">The app will soften itself around your energy.</p>
+    <div class="energy-grid">
+      <button class="energy-btn" onclick="setEnergy('exhausted')">😴 Exhausted</button>
+      <button class="energy-btn" onclick="setEnergy('low')">🌧️ Low</button>
+      <button class="energy-btn" onclick="setEnergy('normal')">☀️ Normal</button>
+      <button class="energy-btn" onclick="setEnergy('social')">🌴 Social</button>
+      <button class="energy-btn" onclick="setEnergy('ambitious')">🚀 Ambitious</button>
+    </div>
+  </div>
+</div>
+
+<div class="audit-status" id="auditStatus">✅ App systems loaded: menu, bell, soundscapes, adaptive UI, memory timeline, and smart reminders.</div>
+<section class="weather-card">
+  <div>
+    <div class="weather-main" id="weatherTitle">☀️ Cairo feels sunny today</div>
+    <div class="weather-note" id="weatherNote">Perfect café/walk weather.</div>
+  </div>
+  <div class="weather-icon" id="weatherIcon">☀️</div>
+</section>
+
+<section class="quote-card" id="dynamicQuote">
+  “Resting does not erase ambition.”
+</section>
+
+<section class="recovery-card">
+  <h2 style="color:#312e81">🌿 Recovery Analytics</h2>
+  <div class="analytics-grid">
+    <div class="analytics-item"><b id="outsideCount">3</b><span>Days outside</span></div>
+    <div class="analytics-item"><b id="sleepScore">82%</b><span>Sleep consistency</span></div>
+    <div class="analytics-item"><b id="socialScore">4</b><span>Social touchpoints</span></div>
+    <div class="analytics-item"><b id="spiritualScore">88%</b><span>Spiritual balance</span></div>
+    <div class="analytics-item"><b id="moodTrend">↗︎</b><span>Mood trend</span></div>
+    <div class="analytics-item"><b id="recoveryScore">91%</b><span>Recovery score</span></div>
+  </div>
+</section>
+
+<section class="recovery-card">
+  <h2 style="color:#312e81">⚖️ Life Balance Wheel</h2>
+  <div class="balance-wheel">
+    <div class="balance-center">Week 6<br>Balance</div>
+  </div>
+</section>
+
+<section class="card-section">
+  <h2>🎤 Voice Journal</h2>
+  <p>Record how today felt.</p>
+  <div class="audio-card">
+    <button class="audio-btn" id="recordBtn" type="button">🎙️ Record</button>
+    <button class="audio-btn" id="playBtn" type="button">▶️ Play</button>
+  </div>
+  <div class="voice-status" id="voiceStatus">Tap Record to save how today felt.</div>
+  <audio class="voice-player" id="voicePlayer" controls></audio>
+</section>
+
+<section class="card-section">
+  <h2>🌊 Ambient Soundscapes</h2>
+  <div class="sound-grid">
+    <button class="sound-btn" type="button" data-sound="waves">🌊 Beach Waves</button>
+    <button class="sound-btn" type="button" data-sound="cafe">☕ Café Ambience</button>
+    <button class="sound-btn" type="button" data-sound="rain">🌧️ Rain Sounds</button>
+    <button class="sound-btn" type="button" data-sound="piano">🎹 Soft Piano</button>
+    <button class="sound-btn" type="button" data-sound="quran">🕌 Quran Ambience</button>
+    <button class="sound-btn" type="button" data-sound="night">🌃 Night City</button>
+  </div><div class="sound-status" id="soundStatus">Tap a soundscape to start. Tap another to switch.</div>
+</section>
+
+<section class="card-section">
+  <h2>📸 Photo Memories</h2>
+  <div class="photo-upload">
+    <div style="font-size:42px">📷</div>
+    <p style="margin-top:8px">Save café photos, sunsets, walks, meals, and Week 6 moments.</p>
+    <input type="file" accept="image/*" multiple style="margin-top:12px">
+  </div>
+</section>
+
+<section class="story-card">
+  <h2 style="color:#312e81">📖 Your Week 6 Story</h2>
+  <div class="story-list">
+    <div class="story-item">🌴 You protected your peace this week.</div>
+    <div class="story-item">☕ You allowed yourself slower mornings.</div>
+    <div class="story-item">🎬 You created joyful moments instead of chasing productivity.</div>
+    <div class="story-item">🌙 You became softer with yourself.</div>
+  </div>
+</section>
+
+<button class="offline-btn" onclick="toggleHealingMode()">✈️ I need quiet</button>
+
+<div class="tiny-win" id="tinyWin"></div>
+
+<nav class="bottom-nav">
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠<span>Home</span></button>
+  <button onclick="document.querySelector('.main-card').scrollIntoView({behavior:'smooth'})">🗓️<span>Week Plan</span></button>
+  <button onclick="scrollToCard('joyCard')">🌴<span>Joy</span></button>
+  <button onclick="scrollToCard('moodCard')">◔<span>Mood</span></button>
+  <button onclick="scrollToCard('memoryCard')">👤<span>Me</span></button>
+</nav>
+
+<script>
+const plans = {"sun": [["9:00 AM", "MFVA course \u2014 1 hour", "Keep it light and focused. One hour only.", "\ud83d\udcd8", "work"], ["10:30 AM", "Credit case \u2014 2 hours", "Finish the core analysis so it is ready for Monday discussion.", "\ud83d\udcbc", "work"], ["12:30 PM", "Brunch / order something nice", "Eat properly and make it feel like vacation.", "\ud83e\udd50", "joy"], ["1:15 PM", "Home reset \u2014 30 minutes", "Small tidy-up only: dishes, laundry, quick room reset.", "\ud83e\udeb4", "soft"], ["2:00 PM", "TV / comfort show", "No guilt. This is part of recovery.", "\ud83d\udcfa", "joy"], ["4:30 PM", "Go out or walk", "Caf\u00e9, mall walk, drive with music, or a simple errand outside.", "\ud83d\udeb6\u200d\u2640\ufe0f", "joy"], ["7:30 PM", "Dinner + movie night", "At home or outside. Choose what feels fun.", "\ud83c\udf7f", "joy"], ["10:30 PM", "Reading + wind down", "Read because you want to, not because you should.", "\ud83d\udcd6", "soft"]], "mon": [["8:00 AM", "Wake naturally", "Soft start before the work discussion.", "\ud83c\udf24\ufe0f", "soft"], ["9:00 AM", "Credit case discussion", "Discuss the case Monday morning, capture only required follow-ups.", "\ud83d\udcbc", "work"], ["10:30 AM", "Light follow-up / send notes", "Maximum one hour if needed. Then close work mentally.", "\ud83d\udcdd", "work"], ["12:00 PM", "MFVA course \u2014 1 hour", "Small daily commitment, then done.", "\ud83d\udcd8", "work"], ["1:30 PM", "Lunch outside or nice meal at home", "Reward yourself for closing the work item.", "\ud83c\udf5d", "joy"], ["3:00 PM", "Rest block", "Nap, TV, silence, or doing absolutely nothing.", "\ud83d\udecb\ufe0f", "soft"], ["5:30 PM", "Social touchpoint", "Call a friend, message someone, or plan an outing.", "\ud83d\udcac", "joy"], ["8:00 PM", "Easy evening", "Dinner, series, skincare, reading, peaceful night.", "\ud83c\udf19", "joy"], ["10:30 PM", "Gentle reflection", "Today I closed something and protected my week.", "\u2728", "soft"]], "tue": [["8:30 AM", "Recovery morning", "No pressure. Let the body slow down after closing the case.", "\ud83c\udf24\ufe0f", "soft"], ["10:00 AM", "MFVA course \u2014 1 hour", "Just one hour. Keep the promise small.", "\ud83d\udcd8", "work"], ["11:30 AM", "Home duty \u2014 30 minutes", "Laundry, groceries, light cleaning, or one small task only.", "\ud83e\udeb4", "soft"], ["1:00 PM", "Lunch + TV", "Comfort, food, and no optimization.", "\ud83d\udcfa", "joy"], ["3:00 PM", "Do absolutely nothing", "This is intentionally scheduled.", "\ud83d\udecb\ufe0f", "soft"], ["5:00 PM", "Go outside", "Caf\u00e9, drive, mall walk, bookstore, or cinema plan.", "\ud83d\ude97", "joy"], ["8:00 PM", "Movie / series night", "Choose entertainment without guilt.", "\ud83c\udf7f", "joy"], ["10:30 PM", "Read 10 pages", "Optional. Stop whenever you want.", "\ud83d\udcd6", "soft"]], "wed": [["8:30 AM", "Slow start", "Coffee/tea, Quran, quiet home.", "\u2615", "soft"], ["10:00 AM", "MFVA course \u2014 1 hour", "Small focused study block only.", "\ud83d\udcd8", "work"], ["11:30 AM", "Plan a joy outing", "Cinema, caf\u00e9, restaurant, or meet someone.", "\ud83c\udfb2", "joy"], ["1:00 PM", "Lunch out / treat meal", "Make the day feel different from work days.", "\ud83c\udf63", "joy"], ["3:00 PM", "Free time outside", "Walk, shop, sit in a caf\u00e9, or drive with music.", "\ud83c\udf34", "joy"], ["6:00 PM", "Home reset \u2014 20 minutes", "Tiny reset so the home stays peaceful.", "\ud83e\udeb4", "soft"], ["8:00 PM", "Social or cinema evening", "Choose people or choose a movie. Both count.", "\ud83c\udfac", "joy"], ["11:00 PM", "Wind down slowly", "No guilt if you sleep late; it is vacation.", "\ud83c\udf19", "soft"]], "thu": [["9:00 AM", "Late wake-up allowed", "Let Thursday feel open and soft.", "\ud83c\udf24\ufe0f", "soft"], ["10:30 AM", "MFVA course \u2014 1 hour", "One hour, then close laptop.", "\ud83d\udcd8", "work"], ["12:00 PM", "Home duty \u2014 light", "Groceries, laundry, or organizing one area.", "\ud83e\udeb4", "soft"], ["1:30 PM", "Lunch + reading", "Read something enjoyable, not academic.", "\ud83d\udcda", "joy"], ["3:30 PM", "Rest / nap / silence", "Recovery is the task.", "\ud83d\udecb\ufe0f", "soft"], ["5:30 PM", "Go out for something nice", "Dessert, caf\u00e9, walk, or dinner planning.", "\ud83e\uddc1", "joy"], ["8:30 PM", "TV / movie / comfort night", "Soft evening at home if you want.", "\ud83d\udcfa", "joy"], ["10:30 PM", "Journal: what felt good?", "One line is enough.", "\ud83d\udcdd", "soft"]], "fri": [["8:30 AM", "Peaceful Friday morning", "Quran, slow breakfast, calm start.", "\ud83c\udf19", "soft"], ["10:00 AM", "MFVA course \u2014 1 hour", "Your only structured commitment today.", "\ud83d\udcd8", "work"], ["12:00 PM", "Friday prayer / spiritual reset", "Let Friday be spiritually grounding.", "\ud83d\udd4c", "soft"], ["1:30 PM", "Lunch with a treat", "Cook/order/eat out \u2014 make it enjoyable.", "\ud83c\udf7d\ufe0f", "joy"], ["3:00 PM", "Family call / check-in", "Talk to family in your hometown if you feel like it.", "\ud83d\udcde", "joy"], ["5:30 PM", "Evening outing", "Cinema, dinner, caf\u00e9, or a drive.", "\ud83c\udfac", "joy"], ["8:30 PM", "Light entertainment", "Series, movie, or reading.", "\ud83c\udf7f", "joy"], ["11:00 PM", "Gratitude note", "What made me feel more like myself today?", "\u2728", "soft"]], "sat": [["9:00 AM", "Sleep in + slow morning", "Last vacation day. No rushing.", "\ud83c\udf24\ufe0f", "soft"], ["10:30 AM", "MFVA course \u2014 1 hour", "Close the week gently, no extra studying.", "\ud83d\udcd8", "work"], ["12:00 PM", "Home reset for next week", "Light cleaning, laundry, groceries, bag/work prep.", "\ud83e\udeb4", "soft"], ["1:30 PM", "Favorite meal", "End the week with something you enjoy.", "\ud83c\udf5d", "joy"], ["3:00 PM", "Memory capsule time", "What did this week teach you about rest?", "\ud83d\udcf7", "soft"], ["5:00 PM", "Final outing / walk", "End with fresh air, caf\u00e9, or a small adventure.", "\ud83c\udf34", "joy"], ["8:00 PM", "Comfort evening", "Movie, skincare, reading, peaceful home.", "\ud83d\udecb\ufe0f", "joy"], ["10:30 PM", "Soft preparation for return", "No panic. Just gentle transition back to life.", "\ud83c\udf19", "soft"]]};
+const dates = {"sun": "24 May 2026", "mon": "25 May 2026", "tue": "26 May 2026", "wed": "27 May 2026", "thu": "28 May 2026", "fri": "29 May 2026", "sat": "30 May 2026"};
+const hijri = {"sun": "7 Dhul Hijjah 1447 AH", "mon": "8 Dhul Hijjah 1447 AH", "tue": "9 Dhul Hijjah 1447 AH", "wed": "10 Dhul Hijjah 1447 AH", "thu": "11 Dhul Hijjah 1447 AH", "fri": "12 Dhul Hijjah 1447 AH", "sat": "13 Dhul Hijjah 1447 AH"};
+const dayNames = {"sun": "Sunday", "mon": "Monday", "tue": "Tuesday", "wed": "Wednesday", "thu": "Thursday", "fri": "Friday", "sat": "Saturday"};
+const joyIdeas = ["🎬 Go watch a random movie at the cinema.", "☕ Try a café you never entered before.", "📚 Read only 10 pages of a novel.", "🚗 Drive with music and no destination.", "🍣 Eat somewhere new.", "📞 Call someone you miss.", "🌙 Pray slowly tonight.", "🛍️ Walk around aimlessly for 30 minutes.", "🎧 Listen to an old favorite song.", "🍿 Watch TV with zero guilt.", "🧁 Buy dessert because you feel like it.", "🌿 Sit in silence for 15 minutes.", "📖 Re-read a favorite quote or passage.", "🌇 Watch sunset from somewhere open.", "🛏️ Take a guilt-free nap.", "🎨 Buy cute stationery or a tiny thing you like.", "🍵 Make tea or coffee and drink it slowly.", "🧴 Do skincare while watching a comfort show.", "🕯️ Light a candle tonight.", "🎼 Listen to instrumental music only.", "🚶 Walk while leaving your phone in your bag.", "🍕 Order your comfort food.", "📷 Take random aesthetic photos today.", "🧺 Fold laundry slowly with music.", "🌸 Wear something that makes you feel pretty.", "🎥 Rewatch a childhood movie.", "📔 Write one honest page in a journal.", "🌃 Go out at night just for fresh air.", "🧃 Buy a drink you usually skip.", "🧠 Daydream without correcting yourself.", "📱 Clean your photo gallery gently.", "🕌 Read Quran quietly for 10 minutes.", "🎤 Sing along loudly in the car.", "🪴 Sit near sunlight for a while.", "🍰 Try dessert from a new place.", "📺 Watch an old sitcom episode.", "🛒 Browse a bookstore without buying anything.", "💌 Message someone you appreciate.", "💤 Sleep earlier tonight if your body wants it.", "🍳 Cook something simple and comforting.", "🌙 Watch the night sky for 5 minutes.", "🎀 Organize one tiny corner only.", "🎵 Make a soft Week 6 playlist.", "🧋 Try a new iced coffee flavor.", "🍔 Eat outside instead of at home.", "🎞️ Watch a nostalgic YouTube video.", "📓 Write what made you smile today.", "💆 Give yourself a mini spa evening.", "🪞 Take selfies just for yourself.", "🧠 Let yourself do nothing for one hour.", "🕊️ Sit after prayer without rushing away.", "🎭 Wear perfume even if staying home.", "📚 Visit a library or bookstore.", "🥐 Have breakfast somewhere cozy.", "🌧️ Listen to rain sounds while resting.", "🎯 Spend 20 minutes on a hobby.", "🫶 Compliment yourself out loud once today.", "🌿 Open the windows and reset the room atmosphere.", "🍿 Start a comfort movie trilogy night.", "🎮 Play something fun with zero productivity value.", "✨ Make tonight feel softer than yesterday."];
+let activeDay='sun';
+
+function scrollToCard(id){ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
+function randomJoy(){ document.getElementById('joyResult').textContent = joyIdeas[Math.floor(Math.random()*joyIdeas.length)]; }
+
+function cairoNow(){ return new Date(new Date().toLocaleString('en-US',{timeZone:'Africa/Cairo'})); }
+function updateClock(){
+ const now=cairoNow();
+ document.getElementById('clockNow').textContent = now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true});
+}
+function setDay(d){
+ activeDay=d;
+ document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.day===d));
+ document.querySelectorAll('.day-panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+d));
+ const [day,month,year] = dates[d].split(' ');
+ document.getElementById('gregDate').textContent = dates[d];
+ document.getElementById('gregDay').textContent = dayNames[d];
+ document.getElementById('hijriDate').textContent = hijri[d].replace(' 1447 AH','');
+ updateNowNext();
+}
+function parseMinutes(t){
+ const m=t.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i); if(!m) return 0;
+ let h=parseInt(m[1]), min=parseInt(m[2]); const ap=m[3].toUpperCase();
+ if(ap==='PM' && h<12) h+=12; if(ap==='AM' && h===12) h=0; return h*60+min;
+}
+function updateNowNext(){
+ const now=cairoNow(); const mins=now.getHours()*60+now.getMinutes();
+ let arr=plans[activeDay], cur=arr[0], nxt=arr[1]||arr[0];
+ for(let i=0;i<arr.length;i++){ if(parseMinutes(arr[i][0])<=mins) cur=arr[i]; if(parseMinutes(arr[i][0])>mins){nxt=arr[i]; break;} }
+ const d=activeDay;
+ ['now-title-'+d,'now-mini-'+d].forEach(id=>{ const e=document.getElementById(id); if(e)e.textContent=cur[1]; });
+ const note=document.getElementById('now-note-'+d); if(note) note.textContent=cur[2];
+ const next=document.getElementById('next-mini-'+d); if(next) next.textContent=nxt[1];
+}
+document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>setDay(b.dataset.day)));
+document.querySelectorAll('input,textarea').forEach((el,i)=>{
+ const key='week6_beach_'+i; try{ const v=localStorage.getItem(key); if(v!==null){ if(el.type==='checkbox') el.checked=v==='1'; else el.value=v; }
+ el.addEventListener('change',()=>localStorage.setItem(key, el.type==='checkbox'?(el.checked?'1':'0'):el.value));
+ el.addEventListener('input',()=>localStorage.setItem(key, el.value));
+ }catch(e){}
+});
+setDay('sun'); updateClock(); setInterval(()=>{updateClock(); updateNowNext();},1000);
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}</script>
+
+<script>
+/* Ultimate emotional operating system */
+const tinyWins=[
+"You protected your peace today.",
+"Small consistency counts.",
+"That was enough.",
+"You showed up.",
+"Resting is still movement.",
+"You handled today gently.",
+"Your future self will remember this softness."
+];
+
+const moodQuotes={
+stressed:"Breathe slowly. Nothing important is asking you to panic tonight.",
+lonely:"Connection returns when you stay open to small moments.",
+ambitious:"Your calmness will become part of your leadership.",
+spiritual:"Allah sees the effort behind the exhaustion.",
+happy:"This softness is healing something inside you."
+};
+
+function setModeByTime(){
+ const h=new Date().getHours();
+ document.body.classList.remove('morning-mode','sunset-mode','night-mode');
+ if(h>=5 && h<16){document.body.classList.add('morning-mode');}
+ else if(h>=16 && h<20){document.body.classList.add('sunset-mode');}
+ else{document.body.classList.add('night-mode');}
+}
+setModeByTime();
+
+function setWeatherMood(){
+ const weatherTypes=[
+  {icon:"☀️",title:"Cairo feels sunny today",note:"Perfect café/walk weather."},
+  {icon:"🌬️",title:"Soft windy weather today",note:"Open the windows today."},
+  {icon:"🌧️",title:"Cloudy cozy energy",note:"Reading + tea kind of day."},
+  {icon:"❄️",title:"Cool weather mood",note:"Comfort movie night energy."}
+ ];
+ const item=weatherTypes[new Date().getDate()%weatherTypes.length];
+ document.getElementById('weatherTitle').textContent=item.icon+" "+item.title;
+ document.getElementById('weatherNote').textContent=item.note;
+ document.getElementById('weatherIcon').textContent=item.icon;
+}
+setWeatherMood();
+
+function setEnergy(level){
+ localStorage.setItem('week6_energy',level);
+ document.getElementById('energyPopup').style.display='none';
+
+ if(level==='exhausted'){
+   document.querySelectorAll('.task-row.work').forEach((e,i)=>{ if(i>0)e.style.display='none'; });
+   document.getElementById('dynamicQuote').textContent="Resting does not erase ambition.";
+ }
+ if(level==='low'){
+   document.getElementById('dynamicQuote').textContent=moodQuotes.stressed;
+ }
+ if(level==='social'){
+   document.getElementById('dynamicQuote').textContent="You feel lighter after movement. Remember that.";
+ }
+ if(level==='ambitious'){
+   document.getElementById('dynamicQuote').textContent="Small consistency built everything you’re proud of.";
+ }
+}
+if(localStorage.getItem('week6_energy')){
+ document.getElementById('energyPopup').style.display='none';
+ setEnergy(localStorage.getItem('week6_energy'));
+}
+
+document.querySelectorAll('.task-check').forEach(cb=>{
+ cb.addEventListener('change',()=>{
+   if(cb.checked){
+     const win=tinyWins[Math.floor(Math.random()*tinyWins.length)];
+     const el=document.getElementById('tinyWin');
+     el.textContent='✨ '+win;
+     el.classList.add('show');
+     setTimeout(()=>el.classList.remove('show'),2500);
+
+     let out=parseInt(localStorage.getItem('outsideCount')||'3');
+     if(cb.closest('.joy')){out++; localStorage.setItem('outsideCount',out); document.getElementById('outsideCount').textContent=out;}
+   }
+ });
+});
+
+function toggleHealingMode(){
+ document.body.classList.toggle('healing-mode');
+}
+</script>
+
+
+<script>
+/* Robust Voice Journal Recorder */
+(function(){
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let savedAudioUrl = null;
+
+  function setStatus(text){
+    const s = document.getElementById('voiceStatus');
+    if(s) s.textContent = text;
+  }
+
+  function setPlayer(blob){
+    const player = document.getElementById('voicePlayer');
+    if(!player) return;
+    if(savedAudioUrl) URL.revokeObjectURL(savedAudioUrl);
+    savedAudioUrl = URL.createObjectURL(blob);
+    player.src = savedAudioUrl;
+    player.style.display = 'block';
+  }
+
+  async function startRecording(){
+    const btn = document.getElementById('recordBtn');
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){
+      setStatus('Voice recording is not supported in this browser. Try opening it in Safari/Chrome with microphone permission.');
+      return;
+    }
+
+    try{
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      audioChunks = [];
+      mediaRecorder = new MediaRecorder(stream);
+
+      mediaRecorder.ondataavailable = function(e){
+        if(e.data && e.data.size > 0) audioChunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = function(){
+        const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+        setPlayer(blob);
+        setStatus('Saved. You can play your voice note now 💜');
+        try{
+          const reader = new FileReader();
+          reader.onloadend = function(){
+            localStorage.setItem('week6_voice_note_base64', reader.result);
+          };
+          reader.readAsDataURL(blob);
+        }catch(e){}
+        stream.getTracks().forEach(track => track.stop());
+      };
+
+      mediaRecorder.start();
+      if(btn){
+        btn.textContent = '⏹️ Stop';
+        btn.classList.add('recording');
+      }
+      setStatus('Recording... speak freely. Tap Stop when done.');
+    }catch(err){
+      setStatus('Microphone permission was not allowed, or recording is blocked on this page.');
+    }
+  }
+
+  function stopRecording(){
+    const btn = document.getElementById('recordBtn');
+    if(mediaRecorder && mediaRecorder.state === 'recording'){
+      mediaRecorder.stop();
+    }
+    if(btn){
+      btn.textContent = '🎙️ Record';
+      btn.classList.remove('recording');
+    }
+  }
+
+  function toggleRecording(){
+    if(mediaRecorder && mediaRecorder.state === 'recording') stopRecording();
+    else startRecording();
+  }
+
+  function playSaved(){
+    const player = document.getElementById('voicePlayer');
+    if(player && player.src){
+      player.style.display = 'block';
+      player.play().catch(()=>setStatus('Tap the audio player directly to play.'));
+      return;
+    }
+    try{
+      const saved = localStorage.getItem('week6_voice_note_base64');
+      if(saved && player){
+        player.src = saved;
+        player.style.display = 'block';
+        player.play().catch(()=>setStatus('Tap the audio player directly to play.'));
+      }else{
+        setStatus('No voice note saved yet. Tap Record first.');
+      }
+    }catch(e){
+      setStatus('No voice note saved yet. Tap Record first.');
+    }
+  }
+
+  function bindVoiceButtons(){
+    const recordBtn = document.getElementById('recordBtn');
+    const playBtn = document.getElementById('playBtn');
+    const player = document.getElementById('voicePlayer');
+
+    if(recordBtn && !recordBtn.dataset.voiceBound){
+      recordBtn.dataset.voiceBound = '1';
+      ['click','touchend'].forEach(evt=>{
+        recordBtn.addEventListener(evt, function(e){
+          e.preventDefault();
+          e.stopPropagation();
+          toggleRecording();
+        }, {passive:false});
+      });
+    }
+
+    if(playBtn && !playBtn.dataset.voiceBound){
+      playBtn.dataset.voiceBound = '1';
+      ['click','touchend'].forEach(evt=>{
+        playBtn.addEventListener(evt, function(e){
+          e.preventDefault();
+          e.stopPropagation();
+          playSaved();
+        }, {passive:false});
+      });
+    }
+
+    try{
+      const saved = localStorage.getItem('week6_voice_note_base64');
+      if(saved && player && !player.src){
+        player.src = saved;
+        player.style.display = 'block';
+        setStatus('A previous voice note is saved 💜');
+      }
+    }catch(e){}
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', bindVoiceButtons);
+  }else{
+    bindVoiceButtons();
+  }
+  setTimeout(bindVoiceButtons, 500);
+})();
+</script>
+
+
+<script>
+/* Week 6 Gentle Notifications */
+(function(){
+  const softMessages = {
+    mfva: {
+      title: "📘 Tiny MFVA check-in",
+      body: "Only one soft hour, Hadeer. Small consistency counts."
+    },
+    joy: {
+      title: "🌴 Joy break",
+      body: "Do something fun today — café, movie, walk, music, or dessert."
+    },
+    calm: {
+      title: "🌙 Calm pause",
+      body: "Take one slow breath. Pray slowly. You are not behind."
+    },
+    evening: {
+      title: "💜 Evening reflection",
+      body: "What made you feel more like yourself today?"
+    }
+  };
+
+  function status(text){
+    const el = document.getElementById("notifStatus");
+    if(el) el.textContent = text;
+  }
+
+  window.enableWeek6Notifications = async function(){
+    if(!("Notification" in window)){
+      status("Notifications are not supported in this browser.");
+      return;
+    }
+    try{
+      const permission = await Notification.requestPermission();
+      if(permission === "granted"){
+        localStorage.setItem("week6_notifications_enabled","1");
+        status("Notifications enabled 💜");
+        new Notification("🌴 Week 6 notifications enabled", {
+          body: "I’ll keep it gentle — joy, calm, and tiny commitments only.",
+          icon: "./icon-192.png"
+        });
+      }else{
+        status("Notification permission was not allowed.");
+      }
+    }catch(e){
+      status("Notification permission could not be requested here.");
+    }
+  };
+
+  window.sendTestNotification = function(){
+    if(!("Notification" in window)){
+      status("Notifications are not supported in this browser.");
+      return;
+    }
+    if(Notification.permission !== "granted"){
+      status("Tap Enable Notifications first.");
+      return;
+    }
+    new Notification("🌺 Hi Hadeer", {
+      body: "This is how your gentle Week 6 reminders will appear.",
+      icon: "./icon-192.png"
+    });
+    status("Test notification sent.");
+  };
+
+  window.scheduleSoftReminder = function(type){
+    if(!("Notification" in window)){
+      status("Notifications are not supported in this browser.");
+      return;
+    }
+    if(Notification.permission !== "granted"){
+      status("Tap Enable Notifications first.");
+      return;
+    }
+    const msg = softMessages[type] || softMessages.joy;
+    status("Soft reminder scheduled in 10 seconds for testing.");
+    setTimeout(function(){
+      new Notification(msg.title, {
+        body: msg.body,
+        icon: "./icon-192.png"
+      });
+    }, 10000);
+  };
+
+  function dailyGentleCheck(){
+    if(localStorage.getItem("week6_notifications_enabled") !== "1") return;
+    if(!("Notification" in window) || Notification.permission !== "granted") return;
+
+    const now = new Date();
+    const h = now.getHours();
+    const key = "week6_notif_" + now.toDateString() + "_" + h;
+    if(localStorage.getItem(key)) return;
+
+    let msg = null;
+    if(h === 10) msg = softMessages.mfva;
+    if(h === 15) msg = softMessages.joy;
+    if(h === 18) msg = softMessages.calm;
+    if(h === 22) msg = softMessages.evening;
+
+    if(msg){
+      localStorage.setItem(key, "1");
+      new Notification(msg.title, {
+        body: msg.body,
+        icon: "./icon-192.png"
+      });
+    }
+  }
+
+  setInterval(dailyGentleCheck, 60000);
+  document.addEventListener("DOMContentLoaded", function(){
+    if(localStorage.getItem("week6_notifications_enabled") === "1"){
+      status("Notifications are enabled 💜");
+    }
+    dailyGentleCheck();
+  });
+})();
+</script>
+
+
+<script>
+/* Sidebar menu and bell notification panel */
+function openFeatureMenu(){
+  document.getElementById('sideOverlay')?.classList.add('show');
+  document.getElementById('sideMenu')?.classList.add('show');
+}
+function closeFeatureMenu(){
+  document.getElementById('sideOverlay')?.classList.remove('show');
+  document.getElementById('sideMenu')?.classList.remove('show');
+}
+function openNotifPanel(){
+  document.getElementById('notifOverlay')?.classList.add('show');
+  document.getElementById('notifPanel')?.classList.add('show');
+}
+function closeNotifPanel(){
+  document.getElementById('notifOverlay')?.classList.remove('show');
+  document.getElementById('notifPanel')?.classList.remove('show');
+}
+function markAllRead(){
+  document.querySelectorAll('.notif-dot').forEach(d=>d.style.display='none');
+  const b=document.getElementById('notifBadge');
+  if(b)b.style.display='none';
+}
+function jumpMenu(selector){
+  closeFeatureMenu();
+  setTimeout(()=>{
+    const el=document.querySelector(selector);
+    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  },150);
+}
+function goTopClose(){
+  closeFeatureMenu();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openEnergyAgain(){
+  closeFeatureMenu();
+  const e=document.getElementById('energyPopup');
+  if(e)e.style.display='flex';
+}
+function showTinyWinManual(){
+  closeFeatureMenu();
+  const el=document.getElementById('tinyWin');
+  if(el){
+    el.textContent='✨ You showed up softly today.';
+    el.classList.add('show');
+    setTimeout(()=>el.classList.remove('show'),2500);
+  }
+}
+</script>
+
+
+<script>
+/* Alive upgrade: soundscapes, adaptive notifications, memory timeline, smart UI */
+(function(){
+  let audioCtx=null, masterGain=null, activeOscillators=[];
+
+  function ensureAudio(){
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    masterGain = masterGain || audioCtx.createGain();
+    masterGain.gain.value = 0.045;
+    masterGain.connect(audioCtx.destination);
+  }
+
+  function stopSoundscape(){
+    activeOscillators.forEach(o=>{try{o.stop()}catch(e){}});
+    activeOscillators=[];
+    document.querySelectorAll('.sound-btn').forEach(b=>b.classList.remove('active-sound'));
+  }
+
+  window.playSoundscape=function(type, btn){
+    ensureAudio();
+    stopSoundscape();
+    const status=document.getElementById('soundStatus');
+    if(btn) btn.classList.add('active-sound');
+
+    const patterns={
+      waves:[140,180,220],
+      cafe:[260,330,390],
+      rain:[520,610,700],
+      piano:[220,330,440],
+      quran:[174,261,392],
+      night:[110,146,196]
+    };
+    const freqs=patterns[type]||patterns.waves;
+    freqs.forEach((f,i)=>{
+      const osc=audioCtx.createOscillator();
+      const gain=audioCtx.createGain();
+      osc.type = type==='rain' ? 'sawtooth' : 'sine';
+      osc.frequency.value=f;
+      gain.gain.value=0.012/(i+1);
+      osc.connect(gain); gain.connect(masterGain);
+      osc.start();
+      activeOscillators.push(osc);
+    });
+    if(status) status.textContent='Playing '+type+' soundscape. Tap another one to switch.';
+    setTimeout(()=>{ if(activeOscillators.length){} },100);
+  };
+
+  window.stopSoundscape=stopSoundscape;
+
+  const smartMessages={
+    inactive:"Maybe it’s time for a café break ☕",
+    nightLow:"No pressure tonight. Just survive gently.",
+    tooMuchMfva:"Vacation week still matters.",
+    social:"You feel lighter after movement. Remember that.",
+    exhausted:"Only essentials today. Softness is the plan."
+  };
+
+  function notifySmart(type){
+    const msg=smartMessages[type]||smartMessages.inactive;
+    if('Notification' in window && Notification.permission==='granted'){
+      new Notification('💜 Week 6 check-in',{body:msg,icon:'./icon-192.png'});
+    }
+    const q=document.getElementById('dynamicQuote');
+    if(q) q.textContent='“'+msg+'”';
+  }
+
+  let lastInteraction=Date.now();
+  ['click','input','scroll','touchstart'].forEach(evt=>window.addEventListener(evt,()=>lastInteraction=Date.now(),{passive:true}));
+  setInterval(()=>{ if(Date.now()-lastInteraction>1000*60*45) notifySmart('inactive'); },60000);
+
+  function applySmartUi(){
+    const energy=localStorage.getItem('week6_energy')||'normal';
+    document.body.classList.remove('energy-exhausted','energy-low','energy-normal','energy-social','energy-ambitious');
+    document.body.classList.add('energy-'+energy);
+    const note=document.getElementById('adaptiveUiNote');
+    if(!note) return;
+    if(energy==='exhausted') note.textContent='Exhausted mode: less clutter, softer visuals, only essentials.';
+    if(energy==='low') note.textContent='Low mode: calmer wording, softer blur, lighter expectations.';
+    if(energy==='social') note.textContent='Social mode: brighter movement and outdoor suggestions.';
+    if(energy==='ambitious') note.textContent='Ambitious mode: focused MFVA without stealing vacation.';
+    if(energy==='normal') note.textContent='Balanced mode: soft structure with enough joy and freedom.';
+  }
+
+  const oldSetEnergy=window.setEnergy;
+  window.setEnergy=function(level){
+    localStorage.setItem('week6_energy',level);
+    if(oldSetEnergy) oldSetEnergy(level);
+    applySmartUi();
+    if(level==='exhausted') notifySmart('exhausted');
+    if(level==='low'){
+      const h=new Date().getHours();
+      if(h>=20) notifySmart('nightLow');
+    }
+    if(level==='social') notifySmart('social');
+  };
+
+  function addTimeline(icon,title,note){
+    const list=document.getElementById('timelineList');
+    if(!list) return;
+    const item=document.createElement('div');
+    item.className='timeline-item';
+    item.innerHTML='<div class="timeline-icon">'+icon+'</div><div><div class="timeline-title">'+title+'</div><div class="timeline-note">'+note+'</div></div>';
+    list.prepend(item);
+    try{
+      const saved=JSON.parse(localStorage.getItem('week6_timeline')||'[]');
+      saved.unshift({icon,title,note});
+      localStorage.setItem('week6_timeline',JSON.stringify(saved.slice(0,30)));
+    }catch(e){}
+  }
+
+  window.addMemoryTimeline=addTimeline;
+
+  document.addEventListener('DOMContentLoaded',function(){
+    applySmartUi();
+    try{
+      const saved=JSON.parse(localStorage.getItem('week6_timeline')||'[]');
+      saved.slice().reverse().forEach(x=>addTimeline(x.icon,x.title,x.note));
+    }catch(e){}
+
+    document.querySelectorAll('.task-check').forEach(cb=>{
+      cb.addEventListener('change',function(){
+        if(cb.checked){
+          const title=cb.dataset.title||'Tiny win';
+          addTimeline('✨','Tiny win',title);
+          if(title.toLowerCase().includes('mfva')){
+            const count=parseInt(localStorage.getItem('week6_mfva_count')||'0')+1;
+            localStorage.setItem('week6_mfva_count',count);
+            if(count>2) notifySmart('tooMuchMfva');
+          }
+          if(title.toLowerCase().includes('go out')||title.toLowerCase().includes('walk')||title.toLowerCase().includes('social')){
+            addTimeline('🌴','Outside/social moment','You created a lighter moment today.');
+          }
+        }
+      });
+    });
+
+    document.querySelectorAll('textarea').forEach(t=>{
+      t.addEventListener('change',function(){
+        if(t.value.trim().length>8) addTimeline('📝','Reflection saved',t.value.trim().slice(0,70)+'...');
+      });
+    });
+
+    document.querySelectorAll('input[type=file]').forEach(inp=>{
+      inp.addEventListener('change',function(){
+        if(inp.files && inp.files.length) addTimeline('📸','Photo memory',inp.files.length+' photo(s) added to Week 6.');
+      });
+    });
+  });
+})();
+</script>
+
+
+<script>
+/* FULL APP AUDIT REPAIR SCRIPT */
+(function(){
+  const $ = (s)=>document.querySelector(s);
+  const $$ = (s)=>Array.from(document.querySelectorAll(s));
+
+  function setAuditStatus(msg){
+    const el = $('#auditStatus');
+    if(el) el.textContent = msg;
+  }
+
+  // Menu
+  window.openFeatureMenu = function(){
+    $('#sideOverlay')?.classList.add('show');
+    $('#sideMenu')?.classList.add('show');
+  };
+  window.closeFeatureMenu = function(){
+    $('#sideOverlay')?.classList.remove('show');
+    $('#sideMenu')?.classList.remove('show');
+  };
+  window.jumpMenu = function(selector){
+    closeFeatureMenu();
+    setTimeout(()=>$(selector)?.scrollIntoView({behavior:'smooth',block:'start'}),120);
+  };
+  window.goTopClose = function(){
+    closeFeatureMenu();
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+  window.openEnergyAgain = function(){
+    closeFeatureMenu();
+    const e=$('#energyPopup');
+    if(e){e.classList.remove('audit-hidden'); e.style.display='flex';}
+  };
+
+  // Notification panel
+  window.openNotifPanel = function(){
+    $('#notifOverlay')?.classList.add('show');
+    $('#notifPanel')?.classList.add('show');
+  };
+  window.closeNotifPanel = function(){
+    $('#notifOverlay')?.classList.remove('show');
+    $('#notifPanel')?.classList.remove('show');
+  };
+  window.markAllRead = function(){
+    $$('.notif-dot').forEach(d=>d.style.display='none');
+    const b=$('#notifBadge'); if(b)b.style.display='none';
+  };
+
+  function notify(title, body){
+    if(!('Notification' in window)){
+      setAuditStatus('Notifications are not supported in this browser.');
+      return;
+    }
+    if(Notification.permission === 'granted'){
+      new Notification(title,{body,icon:'./icon-192.png'});
+      setAuditStatus('Notification sent.');
+    }else{
+      setAuditStatus('Enable notifications first.');
+    }
+  }
+
+  window.enableWeek6Notifications = async function(){
+    if(!('Notification' in window)){setAuditStatus('Notifications are not supported in this browser.');return;}
+    const p = await Notification.requestPermission();
+    if(p === 'granted'){
+      localStorage.setItem('week6_notifications_enabled','1');
+      notify('🌴 Week 6 notifications enabled','Gentle reminders are active.');
+      setAuditStatus('Notifications enabled.');
+    }else setAuditStatus('Notification permission was not allowed.');
+  };
+  window.sendTestNotification = function(){
+    notify('🌺 Hi Hadeer','This is your gentle Week 6 notification.');
+  };
+  window.scheduleSoftReminder = function(type){
+    setAuditStatus('Soft reminder scheduled in 10 seconds.');
+    setTimeout(()=>notify(type==='mfva'?'📘 Tiny MFVA check-in':'🌴 Joy break', type==='mfva'?'Only one soft hour.':'Maybe it is time for a café, walk, or music.'),10000);
+  };
+
+  // Soundscapes using WebAudio
+  let audioCtx=null, gain=null, nodes=[], activeSound=null;
+  function ensureAudio(){
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    gain = gain || audioCtx.createGain();
+    gain.gain.value = 0.035;
+    if(!gain.connected){ try{gain.connect(audioCtx.destination); gain.connected=true;}catch(e){} }
+  }
+  function stopSound(){
+    nodes.forEach(n=>{try{n.stop()}catch(e){}});
+    nodes=[];
+    activeSound=null;
+    $$('.sound-btn').forEach(b=>b.classList.remove('audit-active','active-sound'));
+    const s=$('#soundStatus'); if(s)s.textContent='Soundscape stopped.';
+  }
+  window.playSoundscape = function(type, btn){
+    try{
+      if(activeSound === type){stopSound(); return;}
+      stopSound(); ensureAudio();
+      const patterns = {
+        waves:[120,160,210], cafe:[250,320,390], rain:[480,620,760],
+        piano:[220,330,440], quran:[174,261,392], night:[110,146,196]
+      };
+      (patterns[type]||patterns.waves).forEach((f,i)=>{
+        const osc=audioCtx.createOscillator();
+        const g=audioCtx.createGain();
+        osc.type = type==='rain' ? 'triangle' : 'sine';
+        osc.frequency.value=f;
+        g.gain.value=0.016/(i+1);
+        osc.connect(g); g.connect(gain); osc.start();
+        nodes.push(osc);
+      });
+      activeSound=type;
+      if(btn) btn.classList.add('audit-active','active-sound');
+      const s=$('#soundStatus'); if(s)s.textContent='Playing '+type+' soundscape. Tap again to stop.';
+      addTimeline('🎵','Soundscape played',type+' ambience');
+    }catch(e){
+      const s=$('#soundStatus'); if(s)s.textContent='Sound could not start. Tap again or check browser audio permissions.';
+    }
+  };
+
+  // Timeline
+  window.addTimeline = function(icon,title,note){
+    const list=$('#timelineList'); if(!list)return;
+    const item=document.createElement('div');
+    item.className='timeline-item audit-added';
+    item.innerHTML='<div class="timeline-icon">'+icon+'</div><div><div class="timeline-title">'+title+'</div><div class="timeline-note">'+note+'</div></div>';
+    list.prepend(item);
+    try{
+      const arr=JSON.parse(localStorage.getItem('week6_timeline_v2')||'[]');
+      arr.unshift({icon,title,note});
+      localStorage.setItem('week6_timeline_v2',JSON.stringify(arr.slice(0,40)));
+    }catch(e){}
+  };
+
+  // Energy adaptive UI
+  window.setEnergy = function(level){
+    localStorage.setItem('week6_energy',level);
+    document.body.classList.remove('energy-exhausted','energy-low','energy-normal','energy-social','energy-ambitious');
+    document.body.classList.add('energy-'+level);
+    const pop=$('#energyPopup'); if(pop){pop.classList.add('audit-hidden'); pop.style.display='none';}
+    const note=$('#adaptiveUiNote');
+    if(note){
+      const map={
+        exhausted:'Exhausted mode: less clutter, softer visuals, only essentials.',
+        low:'Low mode: calmer wording, softer blur, lighter expectations.',
+        normal:'Balanced mode: soft structure with enough joy and freedom.',
+        social:'Social mode: brighter movement and outdoor suggestions.',
+        ambitious:'Ambitious mode: focused MFVA without stealing vacation.'
+      };
+      note.textContent=map[level]||map.normal;
+    }
+    const quote=$('#dynamicQuote');
+    if(quote){
+      if(level==='exhausted') quote.textContent='“Resting does not erase ambition.”';
+      if(level==='low') quote.textContent='“No pressure tonight. Just survive gently.”';
+      if(level==='social') quote.textContent='“You feel lighter after movement. Remember that.”';
+      if(level==='ambitious') quote.textContent='“Small consistency built everything you are proud of.”';
+    }
+    addTimeline('🔋','Energy check',level);
+    setAuditStatus('Energy mode updated: '+level);
+  };
+
+  // Healing mode
+  window.toggleHealingMode = function(){
+    document.body.classList.toggle('healing-mode');
+    setAuditStatus(document.body.classList.contains('healing-mode')?'Offline healing mode enabled.':'Offline healing mode disabled.');
+  };
+
+  window.showTinyWinManual = function(){
+    const el=$('#tinyWin');
+    if(el){el.textContent='✨ You showed up softly today.'; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2500);}
+  };
+
+  function bindAll(){
+    $('#menuBtn')?.addEventListener('click', openFeatureMenu);
+    $('#bellBtn')?.addEventListener('click', openNotifPanel);
+    $('#sideOverlay')?.addEventListener('click', closeFeatureMenu);
+    $('#notifOverlay')?.addEventListener('click', closeNotifPanel);
+    $('#markReadBtn')?.addEventListener('click', markAllRead);
+    $('#enableNotifBtn')?.addEventListener('click', enableWeek6Notifications);
+    $('#testNotifBtn')?.addEventListener('click', sendTestNotification);
+
+    $$('.sound-btn').forEach(btn=>{
+      if(btn.dataset.auditBound)return;
+      btn.dataset.auditBound='1';
+      btn.addEventListener('click', function(e){
+        e.preventDefault();
+        playSoundscape(btn.dataset.sound || btn.textContent.trim().split(' ')[1] || 'waves', btn);
+      });
+    });
+
+    $$('.task-check').forEach(cb=>{
+      if(cb.dataset.auditBound)return;
+      cb.dataset.auditBound='1';
+      cb.addEventListener('change', function(){
+        if(cb.checked){
+          addTimeline('✨','Tiny win', cb.dataset.title || 'Task completed softly');
+          const el=$('#tinyWin');
+          if(el){el.textContent='✨ Small consistency counts.'; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2400);}
+        }
+      });
+    });
+
+    $$('textarea').forEach(t=>{
+      if(t.dataset.auditBound)return;
+      t.dataset.auditBound='1';
+      t.addEventListener('change', function(){
+        if(t.value.trim().length>5) addTimeline('📝','Reflection saved',t.value.trim().slice(0,80));
+      });
+    });
+
+    $$('input[type=file]').forEach(inp=>{
+      if(inp.dataset.auditBound)return;
+      inp.dataset.auditBound='1';
+      inp.addEventListener('change', function(){
+        if(inp.files && inp.files.length) addTimeline('📸','Photo memory',inp.files.length+' photo(s) added');
+      });
+    });
+
+    // restore timeline
+    try{
+      const arr=JSON.parse(localStorage.getItem('week6_timeline_v2')||'[]');
+      const list=$('#timelineList');
+      if(list && !list.dataset.restored){
+        list.dataset.restored='1';
+        arr.slice().reverse().forEach(x=>addTimeline(x.icon,x.title,x.note));
+      }
+    }catch(e){}
+
+    const savedEnergy=localStorage.getItem('week6_energy');
+    if(savedEnergy) setEnergy(savedEnergy);
+  }
+
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bindAll);
+  else bindAll();
+  setTimeout(bindAll,800);
+})();
+</script>
+
+</body>
+</html>
